@@ -14,7 +14,20 @@ The graded estimates are written in wording the fine-tuned model never saw: diff
 
 ## Results
 
-RESULTS_TABLE
+Three runs per reader on the 30 graded estimates (24 planted reading problems and 151 clean lines per run).
+
+| Reader | Estimates right, runs 1 to 3 | Gate | Reading problems caught | Clean lines wrongly flagged | Cost per estimate | Time per estimate |
+|---|---|---|---|---|---|---|
+| Keyword rules | 18, 18, 18 | NO-GO | 18 of 72 | 0 of 453 | $0 | under 0.1 s |
+| Claude, zero-shot | 30, 30, 30 | GO | 72 of 72 | 0 of 453 | $0.011 | 2.6 s |
+| Claude, few-shot | 30, 30, 30 | GO | 72 of 72 | 0 of 453 | $0.021 | 3.2 s |
+| Fine-tuned MiniLM | 16, 16, 16 | NO-GO | 6 of 72 | 15 of 453 | $0 | 0.07 s on CPU |
+
+The fine-tuned model labels the same way every run, so its one recorded run is graded three times. On 30 held-out estimates in the wording it trained on, it caught 15 of 26 reading problems, got 21 of 30 estimates fully right, and flagged 4 of 151 clean lines. Most of what it learned was the phrasing, not the question. Training took 19.6 minutes on a GitHub Actions CPU (2,431 lines, 10 epochs).
+
+The four worked examples doubled Claude's cost and changed nothing on this set, so zero-shot is the one to start with. The keyword rules miss everything written in words they were not given.
+
+The first Claude smoke run, kept in `runs/claude_zero_smoke`, showed that some damage descriptions named a narrower area than the zone the answer key used. Those descriptions now name the whole zone, and every number above comes from runs after that fix.
 
 ## The gate
 
