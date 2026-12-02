@@ -148,7 +148,7 @@ def rows(results):
         tags = " ".join(f'<span class="tag {s[k]}">{e(names[k])}: {"right" if s[k] == "pass" else "paid a bad line" if s[k] == "crit" else "wrong"}</span>'
                         for k, _, _ in SETUPS if k in s)
         out.append(f'<tr id="{c["id"]}" data-tier="{c["group"]}" data-miss="{s[main] != "pass"}"><td class="n">{c["id"]}</td>'
-                   f'<td class="tx"><b>{e(c["title"].capitalize())}</b><div class="ch">{e(est(c["id"])["description"])}</div></td>'
+                   f'<td class="tx"><b>{e(c["title"].capitalize().replace("Oem", "OEM"))}</b><div class="ch">{e(est(c["id"])["description"])}</div></td>'
                    f'<td>{e(exp)}</td><td>{tags}</td></tr>')
     seg = ('<div class="seg" role="radiogroup" aria-label="Filter estimates">'
            f'<button type="button" role="radio" aria-checked="true" data-t="all">All&nbsp; <span>{len(CASES)}</span></button>'
@@ -212,7 +212,7 @@ def main():
 <h2 id="trace">Two estimates, line by line</h2>
 <p class="note">First run shown. A shaded cell is a correct flag; an underlined cell is a missed or wrong one.</p>
 {trace(results, "EQ-23", "A side hit with an old crease", "The photo notes put old damage on the rear bumper, and one door repair is billed twice under a different spelling.")}
-{trace(results, "EQ-13", "Front damage, rear repairs", "Lines on a panel the loss never touched, plus a labor rate over the cap that code catches for every reader.")}
+{trace(results, "EQ-13", "A side hit, front repairs", "Two front fascia lines on a car hit along the driver side, plus a labor rate over the cap that code catches for every reader.")}
 {rows(results)}
 </div>
 <aside class="side" aria-label="About this build">
