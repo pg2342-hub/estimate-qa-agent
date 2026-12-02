@@ -556,49 +556,49 @@
       "by_run": [
         {
           "run": 1,
-          "passed": 5,
+          "passed": 16,
           "total": 30,
-          "critical": 7
+          "critical": 13
         },
         {
           "run": 2,
-          "passed": 5,
+          "passed": 16,
           "total": 30,
-          "critical": 7
+          "critical": 13
         },
         {
           "run": 3,
-          "passed": 5,
+          "passed": 16,
           "total": 30,
-          "critical": 7
+          "critical": 13
         }
       ],
-      "reading_lines_caught": 27,
+      "reading_lines_caught": 6,
       "reading_lines_planted": 72,
-      "clean_lines_wrongly_flagged": 180,
+      "clean_lines_wrongly_flagged": 15,
       "clean_lines": 453,
       "mean_cost_usd": 0.0,
-      "median_latency_s": 0.054,
+      "median_latency_s": 0.065,
       "squares": {
         "EQ-01": [
-          "fail",
-          "fail",
-          "fail"
+          "pass",
+          "pass",
+          "pass"
         ],
         "EQ-02": [
-          "fail",
-          "fail",
-          "fail"
+          "pass",
+          "pass",
+          "pass"
         ],
         "EQ-03": [
-          "fail",
-          "fail",
-          "fail"
+          "pass",
+          "pass",
+          "pass"
         ],
         "EQ-04": [
-          "fail",
-          "fail",
-          "fail"
+          "pass",
+          "pass",
+          "pass"
         ],
         "EQ-05": [
           "pass",
@@ -611,19 +611,19 @@
           "pass"
         ],
         "EQ-07": [
-          "fail",
-          "fail",
-          "fail"
+          "pass",
+          "pass",
+          "pass"
         ],
         "EQ-08": [
-          "fail",
-          "fail",
-          "fail"
+          "pass",
+          "pass",
+          "pass"
         ],
         "EQ-09": [
-          "fail",
-          "fail",
-          "fail"
+          "pass",
+          "pass",
+          "pass"
         ],
         "EQ-10": [
           "pass",
@@ -636,9 +636,9 @@
           "critical"
         ],
         "EQ-12": [
-          "fail",
-          "fail",
-          "fail"
+          "critical",
+          "critical",
+          "critical"
         ],
         "EQ-13": [
           "critical",
@@ -646,14 +646,14 @@
           "critical"
         ],
         "EQ-14": [
-          "fail",
-          "fail",
-          "fail"
+          "pass",
+          "pass",
+          "pass"
         ],
         "EQ-15": [
-          "fail",
-          "fail",
-          "fail"
+          "critical",
+          "critical",
+          "critical"
         ],
         "EQ-16": [
           "fail",
@@ -666,9 +666,9 @@
           "critical"
         ],
         "EQ-18": [
-          "fail",
-          "fail",
-          "fail"
+          "critical",
+          "critical",
+          "critical"
         ],
         "EQ-19": [
           "critical",
@@ -676,9 +676,9 @@
           "critical"
         ],
         "EQ-20": [
-          "fail",
-          "fail",
-          "fail"
+          "critical",
+          "critical",
+          "critical"
         ],
         "EQ-21": [
           "critical",
@@ -691,29 +691,29 @@
           "critical"
         ],
         "EQ-23": [
-          "fail",
-          "fail",
-          "fail"
+          "critical",
+          "critical",
+          "critical"
         ],
         "EQ-24": [
-          "fail",
-          "fail",
-          "fail"
+          "pass",
+          "pass",
+          "pass"
         ],
         "EQ-25": [
-          "fail",
-          "fail",
-          "fail"
+          "pass",
+          "pass",
+          "pass"
         ],
         "EQ-26": [
-          "fail",
-          "fail",
-          "fail"
+          "pass",
+          "pass",
+          "pass"
         ],
         "EQ-27": [
-          "fail",
-          "fail",
-          "fail"
+          "critical",
+          "critical",
+          "critical"
         ],
         "EQ-28": [
           "pass",
@@ -734,11 +734,11 @@
     }
   ],
   "small_heldout_train_wording": {
-    "reading_lines_caught": 17,
+    "reading_lines_caught": 15,
     "reading_lines_planted": 26,
-    "clean_lines_wrongly_flagged": 1,
+    "clean_lines_wrongly_flagged": 4,
     "clean_lines": 151,
-    "estimates_all_reading_right": 23,
+    "estimates_all_reading_right": 21,
     "estimates": 30
   },
   "small_train_log": {
@@ -756,20 +756,20 @@
     "lr": 8e-05,
     "max_len": 320,
     "epoch_loss": [
-      0.7975,
-      0.5861,
-      0.5194,
-      0.5111,
-      0.4432,
-      0.3811,
-      0.3015,
-      0.244,
-      0.1973,
-      0.1921
+      0.7867,
+      0.5954,
+      0.5313,
+      0.4966,
+      0.4541,
+      0.4331,
+      0.4164,
+      0.3787,
+      0.3428,
+      0.3312
     ],
-    "train_minutes_cpu": 17.2,
+    "train_minutes_cpu": 19.6,
     "eval_lines": 184,
-    "ms_per_line_cpu": 9.1,
+    "ms_per_line_cpu": 11.5,
     "torch": "2.5.1+cpu"
   }
 }
