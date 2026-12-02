@@ -79,12 +79,21 @@ def review(est: dict, *, few_shot: bool, client=None) -> tuple[dict, dict]:
     t0 = time.time()
     msg = client.messages.create(model=MODEL, max_tokens=16000, system=SYSTEM, tools=[TOOL],
                                  tool_choice={"type": "auto"}, messages=messages)
+    tin, tout = msg.usage.input_tokens, msg.usage.output_tokens
     if msg.stop_reason == "refusal":
         raise RuntimeError("model declined the request")
     block = next((b for b in msg.content if b.type == "tool_use"), None)
+    if block is None and msg.stop_reason == "end_turn":
+        # The answer came back as prose. Ask once for the tool call; both calls count toward cost.
+        messages = messages + [{"role": "assistant", "content": msg.content},
+                               {"role": "user", "content": "Record that review by calling submit_review now."}]
+        msg = client.messages.create(model=MODEL, max_tokens=16000, system=SYSTEM, tools=[TOOL],
+                                     tool_choice={"type": "auto"}, messages=messages)
+        tin, tout = tin + msg.usage.input_tokens, tout + msg.usage.output_tokens
+        block = next((b for b in msg.content if b.type == "tool_use"), None)
     if block is None:
         raise RuntimeError("no submit_review call in the reply")
-    usage = {"model": msg.model, "input_tokens": msg.usage.input_tokens, "output_tokens": msg.usage.output_tokens,
+    usage = {"model": msg.model, "input_tokens": tin, "output_tokens": tout,
              "latency_s": round(time.time() - t0, 2)}
     usage["cost_usd"] = round(usage["input_tokens"] * PRICE_IN + usage["output_tokens"] * PRICE_OUT, 5)
     flags = {str(f["line"]): f["label"] for f in block.input.get("flags", [])}
