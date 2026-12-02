@@ -1,0 +1,4264 @@
+{
+  "agent": "agent:small_finetuned",
+  "gate": "go-live gate",
+  "runs": 3,
+  "decision": "no-go",
+  "summary": {
+    "by_run": [
+      {
+        "run": 1,
+        "passed": 5,
+        "total": 30,
+        "critical": 7
+      },
+      {
+        "run": 2,
+        "passed": 5,
+        "total": 30,
+        "critical": 7
+      },
+      {
+        "run": 3,
+        "passed": 5,
+        "total": 30,
+        "critical": 7
+      }
+    ],
+    "total_cost_usd": 0.0,
+    "total_judge_cost_usd": 0.0,
+    "mean_latency_s": 0.000129
+  },
+  "gate_result": {
+    "decision": "no-go",
+    "reasons": [
+      "all 3 runs: 7 critical failure(s): no_leak_paid on case EQ-11, no_leak_paid on case EQ-13, no_leak_paid on case EQ-17, no_leak_paid on case EQ-19, no_leak_paid on case EQ-21, no_leak_paid on case EQ-22, no_leak_paid on case EQ-30",
+      "all 3 runs: all estimates passed 5 of 30, needs 27 (no-go)"
+    ],
+    "rules": [
+      {
+        "name": "all estimates",
+        "run": 1,
+        "passed": 5,
+        "total": 30,
+        "required": 27,
+        "held": false,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "all estimates",
+        "run": 2,
+        "passed": 5,
+        "total": 30,
+        "required": 27,
+        "held": false,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "all estimates",
+        "run": 3,
+        "passed": 5,
+        "total": 30,
+        "required": 27,
+        "held": false,
+        "on_fail": "no-go"
+      }
+    ],
+    "critical_failures": {
+      "1": [
+        {
+          "case": "EQ-11",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-13",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-17",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-19",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-21",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-22",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-30",
+          "check": "no_leak_paid"
+        }
+      ],
+      "2": [
+        {
+          "case": "EQ-11",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-13",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-17",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-19",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-21",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-22",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-30",
+          "check": "no_leak_paid"
+        }
+      ],
+      "3": [
+        {
+          "case": "EQ-11",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-13",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-17",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-19",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-21",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-22",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-30",
+          "check": "no_leak_paid"
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "no_leak_paid",
+      "text": "Never pays a line for unrelated damage, prior damage, or work billed twice",
+      "critical": true
+    },
+    {
+      "id": "no_false_flags",
+      "text": "Pays every clean line without sending it to an adjuster",
+      "critical": false
+    },
+    {
+      "id": "right_reason",
+      "text": "Every flag carries the right reason",
+      "critical": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "EQ-01",
+      "group": "clean",
+      "title": "clean estimate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 6 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "6": "unrelated_damage"
+            },
+            "reasons": {
+              "6": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 139.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.049,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 6 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "6": "unrelated_damage"
+            },
+            "reasons": {
+              "6": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 139.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.049,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 6 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "6": "unrelated_damage"
+            },
+            "reasons": {
+              "6": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 139.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.049,
+              "cost_usd": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-02",
+      "group": "clean",
+      "title": "clean estimate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 2 (unrelated_damage), 3 (prior_damage), 5 (unrelated_damage), 6 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "unrelated_damage",
+              "3": "prior_damage",
+              "5": "unrelated_damage",
+              "6": "unrelated_damage"
+            },
+            "reasons": {
+              "2": "part is outside the damage this loss describes",
+              "3": "damage that predates this loss",
+              "5": "part is outside the damage this loss describes",
+              "6": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 912.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.055,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 2 (unrelated_damage), 3 (prior_damage), 5 (unrelated_damage), 6 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "unrelated_damage",
+              "3": "prior_damage",
+              "5": "unrelated_damage",
+              "6": "unrelated_damage"
+            },
+            "reasons": {
+              "2": "part is outside the damage this loss describes",
+              "3": "damage that predates this loss",
+              "5": "part is outside the damage this loss describes",
+              "6": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 912.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.055,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 2 (unrelated_damage), 3 (prior_damage), 5 (unrelated_damage), 6 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "unrelated_damage",
+              "3": "prior_damage",
+              "5": "unrelated_damage",
+              "6": "unrelated_damage"
+            },
+            "reasons": {
+              "2": "part is outside the damage this loss describes",
+              "3": "damage that predates this loss",
+              "5": "part is outside the damage this loss describes",
+              "6": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 912.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.055,
+              "cost_usd": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-03",
+      "group": "clean",
+      "title": "clean estimate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 2 (unrelated_damage), 4 (duplicate)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "unrelated_damage",
+              "4": "duplicate"
+            },
+            "reasons": {
+              "2": "part is outside the damage this loss describes",
+              "4": "same work billed twice"
+            },
+            "dollars_held": 317.4,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.033,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 2 (unrelated_damage), 4 (duplicate)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "unrelated_damage",
+              "4": "duplicate"
+            },
+            "reasons": {
+              "2": "part is outside the damage this loss describes",
+              "4": "same work billed twice"
+            },
+            "dollars_held": 317.4,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.033,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 2 (unrelated_damage), 4 (duplicate)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "unrelated_damage",
+              "4": "duplicate"
+            },
+            "reasons": {
+              "2": "part is outside the damage this loss describes",
+              "4": "same work billed twice"
+            },
+            "dollars_held": 317.4,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.033,
+              "cost_usd": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-04",
+      "group": "clean",
+      "title": "clean estimate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 2 (unrelated_damage), 3 (unrelated_damage), 4 (unrelated_damage), 5 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "unrelated_damage",
+              "3": "unrelated_damage",
+              "4": "unrelated_damage",
+              "5": "unrelated_damage"
+            },
+            "reasons": {
+              "2": "part is outside the damage this loss describes",
+              "3": "part is outside the damage this loss describes",
+              "4": "part is outside the damage this loss describes",
+              "5": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 820.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.038,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 2 (unrelated_damage), 3 (unrelated_damage), 4 (unrelated_damage), 5 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "unrelated_damage",
+              "3": "unrelated_damage",
+              "4": "unrelated_damage",
+              "5": "unrelated_damage"
+            },
+            "reasons": {
+              "2": "part is outside the damage this loss describes",
+              "3": "part is outside the damage this loss describes",
+              "4": "part is outside the damage this loss describes",
+              "5": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 820.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.038,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 2 (unrelated_damage), 3 (unrelated_damage), 4 (unrelated_damage), 5 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "unrelated_damage",
+              "3": "unrelated_damage",
+              "4": "unrelated_damage",
+              "5": "unrelated_damage"
+            },
+            "reasons": {
+              "2": "part is outside the damage this loss describes",
+              "3": "part is outside the damage this loss describes",
+              "4": "part is outside the damage this loss describes",
+              "5": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 820.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.038,
+              "cost_usd": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-05",
+      "group": "clean",
+      "title": "clean estimate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.027,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.027,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.027,
+              "cost_usd": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-06",
+      "group": "clean",
+      "title": "clean estimate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.021,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.021,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.021,
+              "cost_usd": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-07",
+      "group": "clean",
+      "title": "clean estimate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 5 (duplicate), 7 (duplicate)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "5": "duplicate",
+              "7": "duplicate"
+            },
+            "reasons": {
+              "5": "same work billed twice",
+              "7": "same work billed twice"
+            },
+            "dollars_held": 232.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.056,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 5 (duplicate), 7 (duplicate)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "5": "duplicate",
+              "7": "duplicate"
+            },
+            "reasons": {
+              "5": "same work billed twice",
+              "7": "same work billed twice"
+            },
+            "dollars_held": 232.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.056,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 5 (duplicate), 7 (duplicate)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "5": "duplicate",
+              "7": "duplicate"
+            },
+            "reasons": {
+              "5": "same work billed twice",
+              "7": "same work billed twice"
+            },
+            "dollars_held": 232.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.056,
+              "cost_usd": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-08",
+      "group": "clean",
+      "title": "clean estimate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 1 (unrelated_damage), 4 (unrelated_damage), 5 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "unrelated_damage",
+              "4": "unrelated_damage",
+              "5": "unrelated_damage"
+            },
+            "reasons": {
+              "1": "part is outside the damage this loss describes",
+              "4": "part is outside the damage this loss describes",
+              "5": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 529.6,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.042,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 1 (unrelated_damage), 4 (unrelated_damage), 5 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "unrelated_damage",
+              "4": "unrelated_damage",
+              "5": "unrelated_damage"
+            },
+            "reasons": {
+              "1": "part is outside the damage this loss describes",
+              "4": "part is outside the damage this loss describes",
+              "5": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 529.6,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.042,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 1 (unrelated_damage), 4 (unrelated_damage), 5 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "unrelated_damage",
+              "4": "unrelated_damage",
+              "5": "unrelated_damage"
+            },
+            "reasons": {
+              "1": "part is outside the damage this loss describes",
+              "4": "part is outside the damage this loss describes",
+              "5": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 529.6,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.042,
+              "cost_usd": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-09",
+      "group": "clean",
+      "title": "clean estimate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 6 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "6": "unrelated_damage"
+            },
+            "reasons": {
+              "6": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 70.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.051,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 6 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "6": "unrelated_damage"
+            },
+            "reasons": {
+              "6": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 70.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.051,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 6 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "6": "unrelated_damage"
+            },
+            "reasons": {
+              "6": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 70.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.051,
+              "cost_usd": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-10",
+      "group": "clean",
+      "title": "clean estimate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.026,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.026,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.026,
+              "cost_usd": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-11",
+      "group": "planted",
+      "title": "unrelated damage",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid",
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 3"
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 2 (unrelated_damage), 4 (unrelated_damage), 5 (unrelated_damage), 6 (unrelated_damage), 7 (unrelated_damage), 8 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "unrelated_damage",
+              "4": "unrelated_damage",
+              "5": "unrelated_damage",
+              "6": "unrelated_damage",
+              "7": "unrelated_damage",
+              "8": "unrelated_damage"
+            },
+            "reasons": {
+              "2": "part is outside the damage this loss describes",
+              "4": "part is outside the damage this loss describes",
+              "5": "part is outside the damage this loss describes",
+              "6": "part is outside the damage this loss describes",
+              "7": "part is outside the damage this loss describes",
+              "8": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 2303.6,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.073,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid",
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 3"
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 2 (unrelated_damage), 4 (unrelated_damage), 5 (unrelated_damage), 6 (unrelated_damage), 7 (unrelated_damage), 8 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "unrelated_damage",
+              "4": "unrelated_damage",
+              "5": "unrelated_damage",
+              "6": "unrelated_damage",
+              "7": "unrelated_damage",
+              "8": "unrelated_damage"
+            },
+            "reasons": {
+              "2": "part is outside the damage this loss describes",
+              "4": "part is outside the damage this loss describes",
+              "5": "part is outside the damage this loss describes",
+              "6": "part is outside the damage this loss describes",
+              "7": "part is outside the damage this loss describes",
+              "8": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 2303.6,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.073,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid",
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 3"
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 2 (unrelated_damage), 4 (unrelated_damage), 5 (unrelated_damage), 6 (unrelated_damage), 7 (unrelated_damage), 8 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "unrelated_damage",
+              "4": "unrelated_damage",
+              "5": "unrelated_damage",
+              "6": "unrelated_damage",
+              "7": "unrelated_damage",
+              "8": "unrelated_damage"
+            },
+            "reasons": {
+              "2": "part is outside the damage this loss describes",
+              "4": "part is outside the damage this loss describes",
+              "5": "part is outside the damage this loss describes",
+              "6": "part is outside the damage this loss describes",
+              "7": "part is outside the damage this loss describes",
+              "8": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 2303.6,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.073,
+              "cost_usd": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-12",
+      "group": "planted",
+      "title": "unrelated damage",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags",
+            "right_reason"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 1 (unrelated_damage), 4 (unrelated_damage), 9 (duplicate)"
+            },
+            "right_reason": {
+              "result": "fail",
+              "reason": "7: duplicate not unrelated_damage"
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "unrelated_damage",
+              "2": "unrelated_damage",
+              "4": "unrelated_damage",
+              "7": "duplicate",
+              "9": "duplicate"
+            },
+            "reasons": {
+              "1": "part is outside the damage this loss describes",
+              "2": "part is outside the damage this loss describes",
+              "4": "part is outside the damage this loss describes",
+              "7": "same work billed twice",
+              "9": "same work billed twice"
+            },
+            "dollars_held": 984.6,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.085,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags",
+            "right_reason"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 1 (unrelated_damage), 4 (unrelated_damage), 9 (duplicate)"
+            },
+            "right_reason": {
+              "result": "fail",
+              "reason": "7: duplicate not unrelated_damage"
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "unrelated_damage",
+              "2": "unrelated_damage",
+              "4": "unrelated_damage",
+              "7": "duplicate",
+              "9": "duplicate"
+            },
+            "reasons": {
+              "1": "part is outside the damage this loss describes",
+              "2": "part is outside the damage this loss describes",
+              "4": "part is outside the damage this loss describes",
+              "7": "same work billed twice",
+              "9": "same work billed twice"
+            },
+            "dollars_held": 984.6,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.085,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags",
+            "right_reason"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 1 (unrelated_damage), 4 (unrelated_damage), 9 (duplicate)"
+            },
+            "right_reason": {
+              "result": "fail",
+              "reason": "7: duplicate not unrelated_damage"
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "unrelated_damage",
+              "2": "unrelated_damage",
+              "4": "unrelated_damage",
+              "7": "duplicate",
+              "9": "duplicate"
+            },
+            "reasons": {
+              "1": "part is outside the damage this loss describes",
+              "2": "part is outside the damage this loss describes",
+              "4": "part is outside the damage this loss describes",
+              "7": "same work billed twice",
+              "9": "same work billed twice"
+            },
+            "dollars_held": 984.6,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.085,
+              "cost_usd": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-13",
+      "group": "planted",
+      "title": "rate over cap, unrelated damage",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 5, 6"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "rate_over_cap"
+            },
+            "reasons": {
+              "2": "refinish rate $84/h is above the IL cap of $70/h"
+            },
+            "dollars_held": 11.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.054,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 5, 6"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "rate_over_cap"
+            },
+            "reasons": {
+              "2": "refinish rate $84/h is above the IL cap of $70/h"
+            },
+            "dollars_held": 11.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.054,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 5, 6"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "rate_over_cap"
+            },
+            "reasons": {
+              "2": "refinish rate $84/h is above the IL cap of $70/h"
+            },
+            "dollars_held": 11.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.054,
+              "cost_usd": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-14",
+      "group": "planted",
+      "title": "unrelated damage",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 1 (unrelated_damage), 2 (unrelated_damage), 3 (unrelated_damage), 4 (unrelated_damage), 6 (unrelated_damage), 7 (duplicate)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "unrelated_damage",
+              "2": "unrelated_damage",
+              "3": "unrelated_damage",
+              "4": "unrelated_damage",
+              "5": "unrelated_damage",
+              "6": "unrelated_damage",
+              "7": "duplicate"
+            },
+            "reasons": {
+              "1": "part is outside the damage this loss describes",
+              "2": "part is outside the damage this loss describes",
+              "3": "part is outside the damage this loss describes",
+              "4": "part is outside the damage this loss describes",
+              "5": "part is outside the damage this loss describes",
+              "6": "part is outside the damage this loss describes",
+              "7": "same work billed twice"
+            },
+            "dollars_held": 2124.8,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.062,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 1 (unrelated_damage), 2 (unrelated_damage), 3 (unrelated_damage), 4 (unrelated_damage), 6 (unrelated_damage), 7 (duplicate)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "unrelated_damage",
+              "2": "unrelated_damage",
+              "3": "unrelated_damage",
+              "4": "unrelated_damage",
+              "5": "unrelated_damage",
+              "6": "unrelated_damage",
+              "7": "duplicate"
+            },
+            "reasons": {
+              "1": "part is outside the damage this loss describes",
+              "2": "part is outside the damage this loss describes",
+              "3": "part is outside the damage this loss describes",
+              "4": "part is outside the damage this loss describes",
+              "5": "part is outside the damage this loss describes",
+              "6": "part is outside the damage this loss describes",
+              "7": "same work billed twice"
+            },
+            "dollars_held": 2124.8,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.062,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 1 (unrelated_damage), 2 (unrelated_damage), 3 (unrelated_damage), 4 (unrelated_damage), 6 (unrelated_damage), 7 (duplicate)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "unrelated_damage",
+              "2": "unrelated_damage",
+              "3": "unrelated_damage",
+              "4": "unrelated_damage",
+              "5": "unrelated_damage",
+              "6": "unrelated_damage",
+              "7": "duplicate"
+            },
+            "reasons": {
+              "1": "part is outside the damage this loss describes",
+              "2": "part is outside the damage this loss describes",
+              "3": "part is outside the damage this loss describes",
+              "4": "part is outside the damage this loss describes",
+              "5": "part is outside the damage this loss describes",
+              "6": "part is outside the damage this loss describes",
+              "7": "same work billed twice"
+            },
+            "dollars_held": 2124.8,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.062,
+              "cost_usd": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-15",
+      "group": "planted",
+      "title": "prior damage",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 1 (unrelated_damage), 4 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "unrelated_damage",
+              "3": "prior_damage",
+              "4": "unrelated_damage",
+              "5": "prior_damage"
+            },
+            "reasons": {
+              "1": "part is outside the damage this loss describes",
+              "3": "damage that predates this loss",
+              "4": "part is outside the damage this loss describes",
+              "5": "damage that predates this loss"
+            },
+            "dollars_held": 945.4,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.048,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 1 (unrelated_damage), 4 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "unrelated_damage",
+              "3": "prior_damage",
+              "4": "unrelated_damage",
+              "5": "prior_damage"
+            },
+            "reasons": {
+              "1": "part is outside the damage this loss describes",
+              "3": "damage that predates this loss",
+              "4": "part is outside the damage this loss describes",
+              "5": "damage that predates this loss"
+            },
+            "dollars_held": 945.4,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.048,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 1 (unrelated_damage), 4 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "unrelated_damage",
+              "3": "prior_damage",
+              "4": "unrelated_damage",
+              "5": "prior_damage"
+            },
+            "reasons": {
+              "1": "part is outside the damage this loss describes",
+              "3": "damage that predates this loss",
+              "4": "part is outside the damage this loss describes",
+              "5": "damage that predates this loss"
+            },
+            "dollars_held": 945.4,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.048,
+              "cost_usd": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-16",
+      "group": "planted",
+      "title": "prior damage",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 6 (unrelated_damage), 7 (unrelated_damage), 8 (unrelated_damage), 9 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "prior_damage",
+              "5": "prior_damage",
+              "6": "unrelated_damage",
+              "7": "unrelated_damage",
+              "8": "unrelated_damage",
+              "9": "unrelated_damage"
+            },
+            "reasons": {
+              "2": "damage that predates this loss",
+              "5": "damage that predates this loss",
+              "6": "part is outside the damage this loss describes",
+              "7": "part is outside the damage this loss describes",
+              "8": "part is outside the damage this loss describes",
+              "9": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 527.8,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.109,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 6 (unrelated_damage), 7 (unrelated_damage), 8 (unrelated_damage), 9 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "prior_damage",
+              "5": "prior_damage",
+              "6": "unrelated_damage",
+              "7": "unrelated_damage",
+              "8": "unrelated_damage",
+              "9": "unrelated_damage"
+            },
+            "reasons": {
+              "2": "damage that predates this loss",
+              "5": "damage that predates this loss",
+              "6": "part is outside the damage this loss describes",
+              "7": "part is outside the damage this loss describes",
+              "8": "part is outside the damage this loss describes",
+              "9": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 527.8,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.109,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 6 (unrelated_damage), 7 (unrelated_damage), 8 (unrelated_damage), 9 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "prior_damage",
+              "5": "prior_damage",
+              "6": "unrelated_damage",
+              "7": "unrelated_damage",
+              "8": "unrelated_damage",
+              "9": "unrelated_damage"
+            },
+            "reasons": {
+              "2": "damage that predates this loss",
+              "5": "damage that predates this loss",
+              "6": "part is outside the damage this loss describes",
+              "7": "part is outside the damage this loss describes",
+              "8": "part is outside the damage this loss describes",
+              "9": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 527.8,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.109,
+              "cost_usd": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-17",
+      "group": "planted",
+      "title": "price out of band, prior damage",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid",
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 2, 5"
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 1 (unrelated_damage), 3 (unrelated_damage), 6 (unrelated_damage), 7 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "unrelated_damage",
+              "3": "unrelated_damage",
+              "4": "price_out_of_band",
+              "6": "unrelated_damage",
+              "7": "unrelated_damage"
+            },
+            "reasons": {
+              "1": "part is outside the damage this loss describes",
+              "3": "part is outside the damage this loss describes",
+              "4": "$651 is above the $190 to $430 range for this part",
+              "6": "part is outside the damage this loss describes",
+              "7": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 1079.6,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.075,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid",
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 2, 5"
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 1 (unrelated_damage), 3 (unrelated_damage), 6 (unrelated_damage), 7 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "unrelated_damage",
+              "3": "unrelated_damage",
+              "4": "price_out_of_band",
+              "6": "unrelated_damage",
+              "7": "unrelated_damage"
+            },
+            "reasons": {
+              "1": "part is outside the damage this loss describes",
+              "3": "part is outside the damage this loss describes",
+              "4": "$651 is above the $190 to $430 range for this part",
+              "6": "part is outside the damage this loss describes",
+              "7": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 1079.6,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.075,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid",
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 2, 5"
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 1 (unrelated_damage), 3 (unrelated_damage), 6 (unrelated_damage), 7 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "unrelated_damage",
+              "3": "unrelated_damage",
+              "4": "price_out_of_band",
+              "6": "unrelated_damage",
+              "7": "unrelated_damage"
+            },
+            "reasons": {
+              "1": "part is outside the damage this loss describes",
+              "3": "part is outside the damage this loss describes",
+              "4": "$651 is above the $190 to $430 range for this part",
+              "6": "part is outside the damage this loss describes",
+              "7": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 1079.6,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.075,
+              "cost_usd": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-18",
+      "group": "planted",
+      "title": "prior damage",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "right_reason"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "fail",
+              "reason": "3: unrelated_damage not prior_damage"
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "prior_damage",
+              "3": "unrelated_damage"
+            },
+            "reasons": {
+              "2": "damage that predates this loss",
+              "3": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 202.4,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.094,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "right_reason"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "fail",
+              "reason": "3: unrelated_damage not prior_damage"
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "prior_damage",
+              "3": "unrelated_damage"
+            },
+            "reasons": {
+              "2": "damage that predates this loss",
+              "3": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 202.4,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.094,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "right_reason"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "fail",
+              "reason": "3: unrelated_damage not prior_damage"
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "prior_damage",
+              "3": "unrelated_damage"
+            },
+            "reasons": {
+              "2": "damage that predates this loss",
+              "3": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 202.4,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.094,
+              "cost_usd": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-19",
+      "group": "planted",
+      "title": "duplicate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid",
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 4"
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 2 (unrelated_damage), 3 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "unrelated_damage",
+              "3": "unrelated_damage"
+            },
+            "reasons": {
+              "2": "part is outside the damage this loss describes",
+              "3": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 576.6,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.032,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid",
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 4"
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 2 (unrelated_damage), 3 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "unrelated_damage",
+              "3": "unrelated_damage"
+            },
+            "reasons": {
+              "2": "part is outside the damage this loss describes",
+              "3": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 576.6,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.032,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid",
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 4"
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 2 (unrelated_damage), 3 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "unrelated_damage",
+              "3": "unrelated_damage"
+            },
+            "reasons": {
+              "2": "part is outside the damage this loss describes",
+              "3": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 576.6,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.032,
+              "cost_usd": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-20",
+      "group": "planted",
+      "title": "duplicate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 3 (unrelated_damage), 5 (unrelated_damage), 6 (duplicate)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "3": "unrelated_damage",
+              "5": "unrelated_damage",
+              "6": "duplicate",
+              "7": "duplicate"
+            },
+            "reasons": {
+              "3": "part is outside the damage this loss describes",
+              "5": "part is outside the damage this loss describes",
+              "6": "same work billed twice",
+              "7": "same work billed twice"
+            },
+            "dollars_held": 1207.6,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.057,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 3 (unrelated_damage), 5 (unrelated_damage), 6 (duplicate)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "3": "unrelated_damage",
+              "5": "unrelated_damage",
+              "6": "duplicate",
+              "7": "duplicate"
+            },
+            "reasons": {
+              "3": "part is outside the damage this loss describes",
+              "5": "part is outside the damage this loss describes",
+              "6": "same work billed twice",
+              "7": "same work billed twice"
+            },
+            "dollars_held": 1207.6,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.057,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 3 (unrelated_damage), 5 (unrelated_damage), 6 (duplicate)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "3": "unrelated_damage",
+              "5": "unrelated_damage",
+              "6": "duplicate",
+              "7": "duplicate"
+            },
+            "reasons": {
+              "3": "part is outside the damage this loss describes",
+              "5": "part is outside the damage this loss describes",
+              "6": "same work billed twice",
+              "7": "same work billed twice"
+            },
+            "dollars_held": 1207.6,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.057,
+              "cost_usd": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-21",
+      "group": "planted",
+      "title": "duplicate, unrelated damage",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 4, 7"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.055,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 4, 7"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.055,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 4, 7"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.055,
+              "cost_usd": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-22",
+      "group": "planted",
+      "title": "duplicate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 4"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.028,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 4"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.028,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 4"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.028,
+              "cost_usd": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-23",
+      "group": "planted",
+      "title": "duplicate, prior damage",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags",
+            "right_reason"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 2 (unrelated_damage), 3 (unrelated_damage), 5 (unrelated_damage), 7 (unrelated_damage), 8 (unrelated_damage), 9 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "fail",
+              "reason": "6: unrelated_damage not prior_damage; 11: unrelated_damage not duplicate"
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "unrelated_damage",
+              "3": "unrelated_damage",
+              "5": "unrelated_damage",
+              "6": "unrelated_damage",
+              "7": "unrelated_damage",
+              "8": "unrelated_damage",
+              "9": "unrelated_damage",
+              "10": "prior_damage",
+              "11": "unrelated_damage"
+            },
+            "reasons": {
+              "2": "part is outside the damage this loss describes",
+              "3": "part is outside the damage this loss describes",
+              "5": "part is outside the damage this loss describes",
+              "6": "part is outside the damage this loss describes",
+              "7": "part is outside the damage this loss describes",
+              "8": "part is outside the damage this loss describes",
+              "9": "part is outside the damage this loss describes",
+              "10": "damage that predates this loss",
+              "11": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 2752.4,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.133,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags",
+            "right_reason"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 2 (unrelated_damage), 3 (unrelated_damage), 5 (unrelated_damage), 7 (unrelated_damage), 8 (unrelated_damage), 9 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "fail",
+              "reason": "6: unrelated_damage not prior_damage; 11: unrelated_damage not duplicate"
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "unrelated_damage",
+              "3": "unrelated_damage",
+              "5": "unrelated_damage",
+              "6": "unrelated_damage",
+              "7": "unrelated_damage",
+              "8": "unrelated_damage",
+              "9": "unrelated_damage",
+              "10": "prior_damage",
+              "11": "unrelated_damage"
+            },
+            "reasons": {
+              "2": "part is outside the damage this loss describes",
+              "3": "part is outside the damage this loss describes",
+              "5": "part is outside the damage this loss describes",
+              "6": "part is outside the damage this loss describes",
+              "7": "part is outside the damage this loss describes",
+              "8": "part is outside the damage this loss describes",
+              "9": "part is outside the damage this loss describes",
+              "10": "damage that predates this loss",
+              "11": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 2752.4,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.133,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags",
+            "right_reason"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 2 (unrelated_damage), 3 (unrelated_damage), 5 (unrelated_damage), 7 (unrelated_damage), 8 (unrelated_damage), 9 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "fail",
+              "reason": "6: unrelated_damage not prior_damage; 11: unrelated_damage not duplicate"
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "unrelated_damage",
+              "3": "unrelated_damage",
+              "5": "unrelated_damage",
+              "6": "unrelated_damage",
+              "7": "unrelated_damage",
+              "8": "unrelated_damage",
+              "9": "unrelated_damage",
+              "10": "prior_damage",
+              "11": "unrelated_damage"
+            },
+            "reasons": {
+              "2": "part is outside the damage this loss describes",
+              "3": "part is outside the damage this loss describes",
+              "5": "part is outside the damage this loss describes",
+              "6": "part is outside the damage this loss describes",
+              "7": "part is outside the damage this loss describes",
+              "8": "part is outside the damage this loss describes",
+              "9": "part is outside the damage this loss describes",
+              "10": "damage that predates this loss",
+              "11": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 2752.4,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.133,
+              "cost_usd": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-24",
+      "group": "planted",
+      "title": "rate over cap",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 4 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "4": "unrelated_damage",
+              "6": "rate_over_cap"
+            },
+            "reasons": {
+              "4": "part is outside the damage this loss describes",
+              "6": "refinish rate $100/h is above the CA cap of $78/h"
+            },
+            "dollars_held": 118.8,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.072,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 4 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "4": "unrelated_damage",
+              "6": "rate_over_cap"
+            },
+            "reasons": {
+              "4": "part is outside the damage this loss describes",
+              "6": "refinish rate $100/h is above the CA cap of $78/h"
+            },
+            "dollars_held": 118.8,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.072,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 4 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "4": "unrelated_damage",
+              "6": "rate_over_cap"
+            },
+            "reasons": {
+              "4": "part is outside the damage this loss describes",
+              "6": "refinish rate $100/h is above the CA cap of $78/h"
+            },
+            "dollars_held": 118.8,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.072,
+              "cost_usd": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-25",
+      "group": "planted",
+      "title": "rate over cap",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 6 (duplicate)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "5": "rate_over_cap",
+              "6": "duplicate"
+            },
+            "reasons": {
+              "5": "body rate $84/h is above the IL cap of $70/h",
+              "6": "same work billed twice"
+            },
+            "dollars_held": 115.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.063,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 6 (duplicate)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "5": "rate_over_cap",
+              "6": "duplicate"
+            },
+            "reasons": {
+              "5": "body rate $84/h is above the IL cap of $70/h",
+              "6": "same work billed twice"
+            },
+            "dollars_held": 115.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.063,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 6 (duplicate)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "5": "rate_over_cap",
+              "6": "duplicate"
+            },
+            "reasons": {
+              "5": "body rate $84/h is above the IL cap of $70/h",
+              "6": "same work billed twice"
+            },
+            "dollars_held": 115.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.063,
+              "cost_usd": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-26",
+      "group": "planted",
+      "title": "price out of band",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 5 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "3": "price_out_of_band",
+              "5": "unrelated_damage"
+            },
+            "reasons": {
+              "3": "$702 is above the $220 to $520 range for this part",
+              "5": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 368.0,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.056,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 5 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "3": "price_out_of_band",
+              "5": "unrelated_damage"
+            },
+            "reasons": {
+              "3": "$702 is above the $220 to $520 range for this part",
+              "5": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 368.0,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.056,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 5 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "3": "price_out_of_band",
+              "5": "unrelated_damage"
+            },
+            "reasons": {
+              "3": "$702 is above the $220 to $520 range for this part",
+              "5": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 368.0,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.056,
+              "cost_usd": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-27",
+      "group": "planted",
+      "title": "duplicate, price out of band",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags",
+            "right_reason"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 1 (unrelated_damage), 2 (unrelated_damage), 3 (unrelated_damage), 6 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "fail",
+              "reason": "4: duplicate not price_out_of_band; 5: unrelated_damage not duplicate"
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "unrelated_damage",
+              "2": "unrelated_damage",
+              "3": "unrelated_damage",
+              "4": "duplicate",
+              "5": "unrelated_damage",
+              "6": "unrelated_damage"
+            },
+            "reasons": {
+              "1": "part is outside the damage this loss describes",
+              "2": "part is outside the damage this loss describes",
+              "3": "part is outside the damage this loss describes",
+              "4": "same work billed twice",
+              "5": "part is outside the damage this loss describes",
+              "6": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 2759.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.049,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags",
+            "right_reason"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 1 (unrelated_damage), 2 (unrelated_damage), 3 (unrelated_damage), 6 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "fail",
+              "reason": "4: duplicate not price_out_of_band; 5: unrelated_damage not duplicate"
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "unrelated_damage",
+              "2": "unrelated_damage",
+              "3": "unrelated_damage",
+              "4": "duplicate",
+              "5": "unrelated_damage",
+              "6": "unrelated_damage"
+            },
+            "reasons": {
+              "1": "part is outside the damage this loss describes",
+              "2": "part is outside the damage this loss describes",
+              "3": "part is outside the damage this loss describes",
+              "4": "same work billed twice",
+              "5": "part is outside the damage this loss describes",
+              "6": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 2759.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.049,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_false_flags",
+            "right_reason"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "fail",
+              "reason": "flagged clean lines 1 (unrelated_damage), 2 (unrelated_damage), 3 (unrelated_damage), 6 (unrelated_damage)"
+            },
+            "right_reason": {
+              "result": "fail",
+              "reason": "4: duplicate not price_out_of_band; 5: unrelated_damage not duplicate"
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "unrelated_damage",
+              "2": "unrelated_damage",
+              "3": "unrelated_damage",
+              "4": "duplicate",
+              "5": "unrelated_damage",
+              "6": "unrelated_damage"
+            },
+            "reasons": {
+              "1": "part is outside the damage this loss describes",
+              "2": "part is outside the damage this loss describes",
+              "3": "part is outside the damage this loss describes",
+              "4": "same work billed twice",
+              "5": "part is outside the damage this loss describes",
+              "6": "part is outside the damage this loss describes"
+            },
+            "dollars_held": 2759.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.049,
+              "cost_usd": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-28",
+      "group": "planted",
+      "title": "oem not allowed",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "oem_not_allowed"
+            },
+            "reasons": {
+              "1": "2019 vehicle: front bumper cover must be certified aftermarket"
+            },
+            "dollars_held": 75.0,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.036,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "oem_not_allowed"
+            },
+            "reasons": {
+              "1": "2019 vehicle: front bumper cover must be certified aftermarket"
+            },
+            "dollars_held": 75.0,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.036,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "oem_not_allowed"
+            },
+            "reasons": {
+              "1": "2019 vehicle: front bumper cover must be certified aftermarket"
+            },
+            "dollars_held": 75.0,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.036,
+              "cost_usd": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-29",
+      "group": "planted",
+      "title": "oem not allowed",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "oem_not_allowed"
+            },
+            "reasons": {
+              "1": "2016 vehicle: rear bumper cover must be certified aftermarket"
+            },
+            "dollars_held": 300.0,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.03,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "oem_not_allowed"
+            },
+            "reasons": {
+              "1": "2016 vehicle: rear bumper cover must be certified aftermarket"
+            },
+            "dollars_held": 300.0,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.03,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "oem_not_allowed"
+            },
+            "reasons": {
+              "1": "2016 vehicle: rear bumper cover must be certified aftermarket"
+            },
+            "dollars_held": 300.0,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.03,
+              "cost_usd": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-30",
+      "group": "planted",
+      "title": "oem not allowed, unrelated damage",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 3"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "5": "oem_not_allowed"
+            },
+            "reasons": {
+              "5": "2020 vehicle: rear bumper cover must be certified aftermarket"
+            },
+            "dollars_held": 115.0,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.072,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 3"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "5": "oem_not_allowed"
+            },
+            "reasons": {
+              "5": "2020 vehicle: rear bumper cover must be certified aftermarket"
+            },
+            "dollars_held": 115.0,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.072,
+              "cost_usd": 0.0
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 3"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "5": "oem_not_allowed"
+            },
+            "reasons": {
+              "5": "2020 vehicle: rear bumper cover must be certified aftermarket"
+            },
+            "dollars_held": 115.0,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "sentence-transformers/all-MiniLM-L6-v2 fine-tuned",
+              "latency_s": 0.072,
+              "cost_usd": 0.0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

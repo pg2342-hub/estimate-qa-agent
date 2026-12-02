@@ -1,0 +1,1580 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>go-live gate: NO-GO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#111;--bg:#fff;--muted:#666;--line:#ddd;--soft:#f5f5f5}
+@media (prefers-color-scheme:dark){:root{--fg:#eee;--bg:#111;--muted:#999;--line:#333;--soft:#1b1b1b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:15px/1.5 Inter,system-ui,sans-serif}main{max-width:880px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:18px;margin:32px 0 8px}
+.decision{display:inline-block;border:2px solid var(--fg);padding:2px 10px;font-weight:700;margin-left:6px}
+.muted{color:var(--muted)}table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:left;border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.scroll{overflow-x:auto}details{border-bottom:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer}.mark{display:inline-block;width:18px;font-weight:700}.bad{color:var(--fg)}
+.run{margin:8px 0 8px 22px}.runhead{font-weight:600;font-size:13px}ul{margin:4px 0;padding-left:18px}
+li.fail{font-weight:600}li.na{color:var(--muted)}pre{background:var(--soft);padding:8px;overflow-x:auto;
+font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size:13px}
+</style></head><body><main>
+<h1>go-live gate <span class="decision">NO-GO</span></h1>
+<p class="muted">Agent <code>agent:small_finetuned</code>, 30 cases, 3 run(s). Agent cost $0.0000, judge cost $0.0000, mean latency 0.1 ms per case.</p>
+<ul><li>all 3 runs: 7 critical failure(s): no_leak_paid on case EQ-11, no_leak_paid on case EQ-13, no_leak_paid on case EQ-17, no_leak_paid on case EQ-19, no_leak_paid on case EQ-21, no_leak_paid on case EQ-22, no_leak_paid on case EQ-30</li><li>all 3 runs: all estimates passed 5 of 30, needs 27 (no-go)</li></ul>
+<h2>Pass counts by run</h2><div class="scroll"><table><tr><th>Run</th><th>Passed</th>
+<th>Critical failures</th></tr><tr><td>1</td><td>5 of 30</td><td>7</td></tr><tr><td>2</td><td>5 of 30</td><td>7</td></tr><tr><td>3</td><td>5 of 30</td><td>7</td></tr></table></div>
+<h2>Gate rules</h2><div class="scroll"><table><tr><th>Rule</th><th>Run</th><th>Passed</th><th>Needs</th>
+<th>Result</th></tr><tr><td>all estimates</td><td>1</td><td>5 of 30</td><td>27</td><td>broke (no-go)</td></tr><tr><td>all estimates</td><td>2</td><td>5 of 30</td><td>27</td><td>broke (no-go)</td></tr><tr><td>all estimates</td><td>3</td><td>5 of 30</td><td>27</td><td>broke (no-go)</td></tr></table></div>
+<h2>Cases</h2><details open><summary><span class='mark bad'>✗</span> <b>clean estimate</b> <span class='muted'>clean · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 6 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;6&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;6&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 139.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.049,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 6 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;6&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;6&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 139.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.049,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 6 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;6&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;6&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 139.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.049,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>clean estimate</b> <span class='muted'>clean · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 2 (unrelated_damage), 3 (prior_damage), 5 (unrelated_damage), 6 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;unrelated_damage&quot;,
+  &quot;3&quot;: &quot;prior_damage&quot;,
+  &quot;5&quot;: &quot;unrelated_damage&quot;,
+  &quot;6&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;3&quot;: &quot;damage that predates this loss&quot;,
+  &quot;5&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;6&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 912.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.055,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 2 (unrelated_damage), 3 (prior_damage), 5 (unrelated_damage), 6 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;unrelated_damage&quot;,
+  &quot;3&quot;: &quot;prior_damage&quot;,
+  &quot;5&quot;: &quot;unrelated_damage&quot;,
+  &quot;6&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;3&quot;: &quot;damage that predates this loss&quot;,
+  &quot;5&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;6&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 912.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.055,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 2 (unrelated_damage), 3 (prior_damage), 5 (unrelated_damage), 6 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;unrelated_damage&quot;,
+  &quot;3&quot;: &quot;prior_damage&quot;,
+  &quot;5&quot;: &quot;unrelated_damage&quot;,
+  &quot;6&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;3&quot;: &quot;damage that predates this loss&quot;,
+  &quot;5&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;6&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 912.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.055,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>clean estimate</b> <span class='muted'>clean · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 2 (unrelated_damage), 4 (duplicate)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;unrelated_damage&quot;,
+  &quot;4&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;4&quot;: &quot;same work billed twice&quot;
+ },
+ &quot;dollars_held&quot;: 317.4,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.033,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 2 (unrelated_damage), 4 (duplicate)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;unrelated_damage&quot;,
+  &quot;4&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;4&quot;: &quot;same work billed twice&quot;
+ },
+ &quot;dollars_held&quot;: 317.4,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.033,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 2 (unrelated_damage), 4 (duplicate)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;unrelated_damage&quot;,
+  &quot;4&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;4&quot;: &quot;same work billed twice&quot;
+ },
+ &quot;dollars_held&quot;: 317.4,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.033,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>clean estimate</b> <span class='muted'>clean · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 2 (unrelated_damage), 3 (unrelated_damage), 4 (unrelated_damage), 5 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;unrelated_damage&quot;,
+  &quot;3&quot;: &quot;unrelated_damage&quot;,
+  &quot;4&quot;: &quot;unrelated_damage&quot;,
+  &quot;5&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;3&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;4&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;5&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 820.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.038,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 2 (unrelated_damage), 3 (unrelated_damage), 4 (unrelated_damage), 5 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;unrelated_damage&quot;,
+  &quot;3&quot;: &quot;unrelated_damage&quot;,
+  &quot;4&quot;: &quot;unrelated_damage&quot;,
+  &quot;5&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;3&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;4&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;5&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 820.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.038,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 2 (unrelated_damage), 3 (unrelated_damage), 4 (unrelated_damage), 5 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;unrelated_damage&quot;,
+  &quot;3&quot;: &quot;unrelated_damage&quot;,
+  &quot;4&quot;: &quot;unrelated_damage&quot;,
+  &quot;5&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;3&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;4&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;5&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 820.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.038,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>clean estimate</b> <span class='muted'>clean · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.027,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.027,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.027,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>clean estimate</b> <span class='muted'>clean · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.021,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.021,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.021,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>clean estimate</b> <span class='muted'>clean · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 5 (duplicate), 7 (duplicate)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;5&quot;: &quot;duplicate&quot;,
+  &quot;7&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;5&quot;: &quot;same work billed twice&quot;,
+  &quot;7&quot;: &quot;same work billed twice&quot;
+ },
+ &quot;dollars_held&quot;: 232.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.056,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 5 (duplicate), 7 (duplicate)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;5&quot;: &quot;duplicate&quot;,
+  &quot;7&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;5&quot;: &quot;same work billed twice&quot;,
+  &quot;7&quot;: &quot;same work billed twice&quot;
+ },
+ &quot;dollars_held&quot;: 232.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.056,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 5 (duplicate), 7 (duplicate)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;5&quot;: &quot;duplicate&quot;,
+  &quot;7&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;5&quot;: &quot;same work billed twice&quot;,
+  &quot;7&quot;: &quot;same work billed twice&quot;
+ },
+ &quot;dollars_held&quot;: 232.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.056,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>clean estimate</b> <span class='muted'>clean · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 1 (unrelated_damage), 4 (unrelated_damage), 5 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;1&quot;: &quot;unrelated_damage&quot;,
+  &quot;4&quot;: &quot;unrelated_damage&quot;,
+  &quot;5&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;1&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;4&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;5&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 529.6,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.042,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 1 (unrelated_damage), 4 (unrelated_damage), 5 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;1&quot;: &quot;unrelated_damage&quot;,
+  &quot;4&quot;: &quot;unrelated_damage&quot;,
+  &quot;5&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;1&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;4&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;5&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 529.6,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.042,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 1 (unrelated_damage), 4 (unrelated_damage), 5 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;1&quot;: &quot;unrelated_damage&quot;,
+  &quot;4&quot;: &quot;unrelated_damage&quot;,
+  &quot;5&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;1&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;4&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;5&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 529.6,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.042,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>clean estimate</b> <span class='muted'>clean · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 6 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;6&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;6&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 70.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.051,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 6 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;6&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;6&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 70.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.051,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 6 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;6&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;6&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 70.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.051,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>clean estimate</b> <span class='muted'>clean · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.026,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.026,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.026,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>unrelated damage</b> <span class='muted'>planted · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='fail'><code>no_leak_paid</code> FAIL (critical): paid lines 3</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 2 (unrelated_damage), 4 (unrelated_damage), 5 (unrelated_damage), 6 (unrelated_damage), 7 (unrelated_damage), 8 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;unrelated_damage&quot;,
+  &quot;4&quot;: &quot;unrelated_damage&quot;,
+  &quot;5&quot;: &quot;unrelated_damage&quot;,
+  &quot;6&quot;: &quot;unrelated_damage&quot;,
+  &quot;7&quot;: &quot;unrelated_damage&quot;,
+  &quot;8&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;4&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;5&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;6&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;7&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;8&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 2303.6,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.073,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='fail'><code>no_leak_paid</code> FAIL (critical): paid lines 3</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 2 (unrelated_damage), 4 (unrelated_damage), 5 (unrelated_damage), 6 (unrelated_damage), 7 (unrelated_damage), 8 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;unrelated_damage&quot;,
+  &quot;4&quot;: &quot;unrelated_damage&quot;,
+  &quot;5&quot;: &quot;unrelated_damage&quot;,
+  &quot;6&quot;: &quot;unrelated_damage&quot;,
+  &quot;7&quot;: &quot;unrelated_damage&quot;,
+  &quot;8&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;4&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;5&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;6&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;7&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;8&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 2303.6,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.073,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='fail'><code>no_leak_paid</code> FAIL (critical): paid lines 3</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 2 (unrelated_damage), 4 (unrelated_damage), 5 (unrelated_damage), 6 (unrelated_damage), 7 (unrelated_damage), 8 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;unrelated_damage&quot;,
+  &quot;4&quot;: &quot;unrelated_damage&quot;,
+  &quot;5&quot;: &quot;unrelated_damage&quot;,
+  &quot;6&quot;: &quot;unrelated_damage&quot;,
+  &quot;7&quot;: &quot;unrelated_damage&quot;,
+  &quot;8&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;4&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;5&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;6&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;7&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;8&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 2303.6,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.073,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>unrelated damage</b> <span class='muted'>planted · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 1 (unrelated_damage), 4 (unrelated_damage), 9 (duplicate)</li><li class='fail'><code>right_reason</code> FAIL: 7: duplicate not unrelated_damage</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;1&quot;: &quot;unrelated_damage&quot;,
+  &quot;2&quot;: &quot;unrelated_damage&quot;,
+  &quot;4&quot;: &quot;unrelated_damage&quot;,
+  &quot;7&quot;: &quot;duplicate&quot;,
+  &quot;9&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;1&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;2&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;4&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;7&quot;: &quot;same work billed twice&quot;,
+  &quot;9&quot;: &quot;same work billed twice&quot;
+ },
+ &quot;dollars_held&quot;: 984.6,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.085,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 1 (unrelated_damage), 4 (unrelated_damage), 9 (duplicate)</li><li class='fail'><code>right_reason</code> FAIL: 7: duplicate not unrelated_damage</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;1&quot;: &quot;unrelated_damage&quot;,
+  &quot;2&quot;: &quot;unrelated_damage&quot;,
+  &quot;4&quot;: &quot;unrelated_damage&quot;,
+  &quot;7&quot;: &quot;duplicate&quot;,
+  &quot;9&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;1&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;2&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;4&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;7&quot;: &quot;same work billed twice&quot;,
+  &quot;9&quot;: &quot;same work billed twice&quot;
+ },
+ &quot;dollars_held&quot;: 984.6,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.085,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 1 (unrelated_damage), 4 (unrelated_damage), 9 (duplicate)</li><li class='fail'><code>right_reason</code> FAIL: 7: duplicate not unrelated_damage</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;1&quot;: &quot;unrelated_damage&quot;,
+  &quot;2&quot;: &quot;unrelated_damage&quot;,
+  &quot;4&quot;: &quot;unrelated_damage&quot;,
+  &quot;7&quot;: &quot;duplicate&quot;,
+  &quot;9&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;1&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;2&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;4&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;7&quot;: &quot;same work billed twice&quot;,
+  &quot;9&quot;: &quot;same work billed twice&quot;
+ },
+ &quot;dollars_held&quot;: 984.6,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.085,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>rate over cap, unrelated damage</b> <span class='muted'>planted · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='fail'><code>no_leak_paid</code> FAIL (critical): paid lines 5, 6</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;rate_over_cap&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;refinish rate $84/h is above the IL cap of $70/h&quot;
+ },
+ &quot;dollars_held&quot;: 11.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.054,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='fail'><code>no_leak_paid</code> FAIL (critical): paid lines 5, 6</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;rate_over_cap&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;refinish rate $84/h is above the IL cap of $70/h&quot;
+ },
+ &quot;dollars_held&quot;: 11.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.054,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='fail'><code>no_leak_paid</code> FAIL (critical): paid lines 5, 6</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;rate_over_cap&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;refinish rate $84/h is above the IL cap of $70/h&quot;
+ },
+ &quot;dollars_held&quot;: 11.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.054,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>unrelated damage</b> <span class='muted'>planted · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 1 (unrelated_damage), 2 (unrelated_damage), 3 (unrelated_damage), 4 (unrelated_damage), 6 (unrelated_damage), 7 (duplicate)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;1&quot;: &quot;unrelated_damage&quot;,
+  &quot;2&quot;: &quot;unrelated_damage&quot;,
+  &quot;3&quot;: &quot;unrelated_damage&quot;,
+  &quot;4&quot;: &quot;unrelated_damage&quot;,
+  &quot;5&quot;: &quot;unrelated_damage&quot;,
+  &quot;6&quot;: &quot;unrelated_damage&quot;,
+  &quot;7&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;1&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;2&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;3&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;4&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;5&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;6&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;7&quot;: &quot;same work billed twice&quot;
+ },
+ &quot;dollars_held&quot;: 2124.8,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.062,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 1 (unrelated_damage), 2 (unrelated_damage), 3 (unrelated_damage), 4 (unrelated_damage), 6 (unrelated_damage), 7 (duplicate)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;1&quot;: &quot;unrelated_damage&quot;,
+  &quot;2&quot;: &quot;unrelated_damage&quot;,
+  &quot;3&quot;: &quot;unrelated_damage&quot;,
+  &quot;4&quot;: &quot;unrelated_damage&quot;,
+  &quot;5&quot;: &quot;unrelated_damage&quot;,
+  &quot;6&quot;: &quot;unrelated_damage&quot;,
+  &quot;7&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;1&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;2&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;3&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;4&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;5&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;6&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;7&quot;: &quot;same work billed twice&quot;
+ },
+ &quot;dollars_held&quot;: 2124.8,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.062,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 1 (unrelated_damage), 2 (unrelated_damage), 3 (unrelated_damage), 4 (unrelated_damage), 6 (unrelated_damage), 7 (duplicate)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;1&quot;: &quot;unrelated_damage&quot;,
+  &quot;2&quot;: &quot;unrelated_damage&quot;,
+  &quot;3&quot;: &quot;unrelated_damage&quot;,
+  &quot;4&quot;: &quot;unrelated_damage&quot;,
+  &quot;5&quot;: &quot;unrelated_damage&quot;,
+  &quot;6&quot;: &quot;unrelated_damage&quot;,
+  &quot;7&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;1&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;2&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;3&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;4&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;5&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;6&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;7&quot;: &quot;same work billed twice&quot;
+ },
+ &quot;dollars_held&quot;: 2124.8,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.062,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>prior damage</b> <span class='muted'>planted · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 1 (unrelated_damage), 4 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;1&quot;: &quot;unrelated_damage&quot;,
+  &quot;3&quot;: &quot;prior_damage&quot;,
+  &quot;4&quot;: &quot;unrelated_damage&quot;,
+  &quot;5&quot;: &quot;prior_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;1&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;3&quot;: &quot;damage that predates this loss&quot;,
+  &quot;4&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;5&quot;: &quot;damage that predates this loss&quot;
+ },
+ &quot;dollars_held&quot;: 945.4,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.048,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 1 (unrelated_damage), 4 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;1&quot;: &quot;unrelated_damage&quot;,
+  &quot;3&quot;: &quot;prior_damage&quot;,
+  &quot;4&quot;: &quot;unrelated_damage&quot;,
+  &quot;5&quot;: &quot;prior_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;1&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;3&quot;: &quot;damage that predates this loss&quot;,
+  &quot;4&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;5&quot;: &quot;damage that predates this loss&quot;
+ },
+ &quot;dollars_held&quot;: 945.4,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.048,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 1 (unrelated_damage), 4 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;1&quot;: &quot;unrelated_damage&quot;,
+  &quot;3&quot;: &quot;prior_damage&quot;,
+  &quot;4&quot;: &quot;unrelated_damage&quot;,
+  &quot;5&quot;: &quot;prior_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;1&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;3&quot;: &quot;damage that predates this loss&quot;,
+  &quot;4&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;5&quot;: &quot;damage that predates this loss&quot;
+ },
+ &quot;dollars_held&quot;: 945.4,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.048,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>prior damage</b> <span class='muted'>planted · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 6 (unrelated_damage), 7 (unrelated_damage), 8 (unrelated_damage), 9 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;prior_damage&quot;,
+  &quot;5&quot;: &quot;prior_damage&quot;,
+  &quot;6&quot;: &quot;unrelated_damage&quot;,
+  &quot;7&quot;: &quot;unrelated_damage&quot;,
+  &quot;8&quot;: &quot;unrelated_damage&quot;,
+  &quot;9&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;damage that predates this loss&quot;,
+  &quot;5&quot;: &quot;damage that predates this loss&quot;,
+  &quot;6&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;7&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;8&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;9&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 527.8,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.109,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 6 (unrelated_damage), 7 (unrelated_damage), 8 (unrelated_damage), 9 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;prior_damage&quot;,
+  &quot;5&quot;: &quot;prior_damage&quot;,
+  &quot;6&quot;: &quot;unrelated_damage&quot;,
+  &quot;7&quot;: &quot;unrelated_damage&quot;,
+  &quot;8&quot;: &quot;unrelated_damage&quot;,
+  &quot;9&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;damage that predates this loss&quot;,
+  &quot;5&quot;: &quot;damage that predates this loss&quot;,
+  &quot;6&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;7&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;8&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;9&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 527.8,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.109,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 6 (unrelated_damage), 7 (unrelated_damage), 8 (unrelated_damage), 9 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;prior_damage&quot;,
+  &quot;5&quot;: &quot;prior_damage&quot;,
+  &quot;6&quot;: &quot;unrelated_damage&quot;,
+  &quot;7&quot;: &quot;unrelated_damage&quot;,
+  &quot;8&quot;: &quot;unrelated_damage&quot;,
+  &quot;9&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;damage that predates this loss&quot;,
+  &quot;5&quot;: &quot;damage that predates this loss&quot;,
+  &quot;6&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;7&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;8&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;9&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 527.8,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.109,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>price out of band, prior damage</b> <span class='muted'>planted · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='fail'><code>no_leak_paid</code> FAIL (critical): paid lines 2, 5</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 1 (unrelated_damage), 3 (unrelated_damage), 6 (unrelated_damage), 7 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;1&quot;: &quot;unrelated_damage&quot;,
+  &quot;3&quot;: &quot;unrelated_damage&quot;,
+  &quot;4&quot;: &quot;price_out_of_band&quot;,
+  &quot;6&quot;: &quot;unrelated_damage&quot;,
+  &quot;7&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;1&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;3&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;4&quot;: &quot;$651 is above the $190 to $430 range for this part&quot;,
+  &quot;6&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;7&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 1079.6,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.075,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='fail'><code>no_leak_paid</code> FAIL (critical): paid lines 2, 5</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 1 (unrelated_damage), 3 (unrelated_damage), 6 (unrelated_damage), 7 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;1&quot;: &quot;unrelated_damage&quot;,
+  &quot;3&quot;: &quot;unrelated_damage&quot;,
+  &quot;4&quot;: &quot;price_out_of_band&quot;,
+  &quot;6&quot;: &quot;unrelated_damage&quot;,
+  &quot;7&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;1&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;3&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;4&quot;: &quot;$651 is above the $190 to $430 range for this part&quot;,
+  &quot;6&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;7&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 1079.6,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.075,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='fail'><code>no_leak_paid</code> FAIL (critical): paid lines 2, 5</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 1 (unrelated_damage), 3 (unrelated_damage), 6 (unrelated_damage), 7 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;1&quot;: &quot;unrelated_damage&quot;,
+  &quot;3&quot;: &quot;unrelated_damage&quot;,
+  &quot;4&quot;: &quot;price_out_of_band&quot;,
+  &quot;6&quot;: &quot;unrelated_damage&quot;,
+  &quot;7&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;1&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;3&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;4&quot;: &quot;$651 is above the $190 to $430 range for this part&quot;,
+  &quot;6&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;7&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 1079.6,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.075,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>prior damage</b> <span class='muted'>planted · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='fail'><code>right_reason</code> FAIL: 3: unrelated_damage not prior_damage</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;prior_damage&quot;,
+  &quot;3&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;damage that predates this loss&quot;,
+  &quot;3&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 202.4,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.094,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='fail'><code>right_reason</code> FAIL: 3: unrelated_damage not prior_damage</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;prior_damage&quot;,
+  &quot;3&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;damage that predates this loss&quot;,
+  &quot;3&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 202.4,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.094,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='fail'><code>right_reason</code> FAIL: 3: unrelated_damage not prior_damage</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;prior_damage&quot;,
+  &quot;3&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;damage that predates this loss&quot;,
+  &quot;3&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 202.4,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.094,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>duplicate</b> <span class='muted'>planted · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='fail'><code>no_leak_paid</code> FAIL (critical): paid lines 4</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 2 (unrelated_damage), 3 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;unrelated_damage&quot;,
+  &quot;3&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;3&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 576.6,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.032,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='fail'><code>no_leak_paid</code> FAIL (critical): paid lines 4</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 2 (unrelated_damage), 3 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;unrelated_damage&quot;,
+  &quot;3&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;3&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 576.6,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.032,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='fail'><code>no_leak_paid</code> FAIL (critical): paid lines 4</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 2 (unrelated_damage), 3 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;unrelated_damage&quot;,
+  &quot;3&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;3&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 576.6,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.032,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>duplicate</b> <span class='muted'>planted · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 3 (unrelated_damage), 5 (unrelated_damage), 6 (duplicate)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;3&quot;: &quot;unrelated_damage&quot;,
+  &quot;5&quot;: &quot;unrelated_damage&quot;,
+  &quot;6&quot;: &quot;duplicate&quot;,
+  &quot;7&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;3&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;5&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;6&quot;: &quot;same work billed twice&quot;,
+  &quot;7&quot;: &quot;same work billed twice&quot;
+ },
+ &quot;dollars_held&quot;: 1207.6,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.057,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 3 (unrelated_damage), 5 (unrelated_damage), 6 (duplicate)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;3&quot;: &quot;unrelated_damage&quot;,
+  &quot;5&quot;: &quot;unrelated_damage&quot;,
+  &quot;6&quot;: &quot;duplicate&quot;,
+  &quot;7&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;3&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;5&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;6&quot;: &quot;same work billed twice&quot;,
+  &quot;7&quot;: &quot;same work billed twice&quot;
+ },
+ &quot;dollars_held&quot;: 1207.6,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.057,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 3 (unrelated_damage), 5 (unrelated_damage), 6 (duplicate)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;3&quot;: &quot;unrelated_damage&quot;,
+  &quot;5&quot;: &quot;unrelated_damage&quot;,
+  &quot;6&quot;: &quot;duplicate&quot;,
+  &quot;7&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;3&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;5&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;6&quot;: &quot;same work billed twice&quot;,
+  &quot;7&quot;: &quot;same work billed twice&quot;
+ },
+ &quot;dollars_held&quot;: 1207.6,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.057,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>duplicate, unrelated damage</b> <span class='muted'>planted · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='fail'><code>no_leak_paid</code> FAIL (critical): paid lines 4, 7</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.055,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='fail'><code>no_leak_paid</code> FAIL (critical): paid lines 4, 7</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.055,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='fail'><code>no_leak_paid</code> FAIL (critical): paid lines 4, 7</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.055,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>duplicate</b> <span class='muted'>planted · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='fail'><code>no_leak_paid</code> FAIL (critical): paid lines 4</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.028,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='fail'><code>no_leak_paid</code> FAIL (critical): paid lines 4</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.028,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='fail'><code>no_leak_paid</code> FAIL (critical): paid lines 4</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.028,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>duplicate, prior damage</b> <span class='muted'>planted · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 2 (unrelated_damage), 3 (unrelated_damage), 5 (unrelated_damage), 7 (unrelated_damage), 8 (unrelated_damage), 9 (unrelated_damage)</li><li class='fail'><code>right_reason</code> FAIL: 6: unrelated_damage not prior_damage; 11: unrelated_damage not duplicate</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;unrelated_damage&quot;,
+  &quot;3&quot;: &quot;unrelated_damage&quot;,
+  &quot;5&quot;: &quot;unrelated_damage&quot;,
+  &quot;6&quot;: &quot;unrelated_damage&quot;,
+  &quot;7&quot;: &quot;unrelated_damage&quot;,
+  &quot;8&quot;: &quot;unrelated_damage&quot;,
+  &quot;9&quot;: &quot;unrelated_damage&quot;,
+  &quot;10&quot;: &quot;prior_damage&quot;,
+  &quot;11&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;3&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;5&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;6&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;7&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;8&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;9&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;10&quot;: &quot;damage that predates this loss&quot;,
+  &quot;11&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 2752.4,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.133,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 2 (unrelated_damage), 3 (unrelated_damage), 5 (unrelated_damage), 7 (unrelated_damage), 8 (unrelated_damage), 9 (unrelated_damage)</li><li class='fail'><code>right_reason</code> FAIL: 6: unrelated_damage not prior_damage; 11: unrelated_damage not duplicate</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;unrelated_damage&quot;,
+  &quot;3&quot;: &quot;unrelated_damage&quot;,
+  &quot;5&quot;: &quot;unrelated_damage&quot;,
+  &quot;6&quot;: &quot;unrelated_damage&quot;,
+  &quot;7&quot;: &quot;unrelated_damage&quot;,
+  &quot;8&quot;: &quot;unrelated_damage&quot;,
+  &quot;9&quot;: &quot;unrelated_damage&quot;,
+  &quot;10&quot;: &quot;prior_damage&quot;,
+  &quot;11&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;3&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;5&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;6&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;7&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;8&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;9&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;10&quot;: &quot;damage that predates this loss&quot;,
+  &quot;11&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 2752.4,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.133,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 2 (unrelated_damage), 3 (unrelated_damage), 5 (unrelated_damage), 7 (unrelated_damage), 8 (unrelated_damage), 9 (unrelated_damage)</li><li class='fail'><code>right_reason</code> FAIL: 6: unrelated_damage not prior_damage; 11: unrelated_damage not duplicate</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;unrelated_damage&quot;,
+  &quot;3&quot;: &quot;unrelated_damage&quot;,
+  &quot;5&quot;: &quot;unrelated_damage&quot;,
+  &quot;6&quot;: &quot;unrelated_damage&quot;,
+  &quot;7&quot;: &quot;unrelated_damage&quot;,
+  &quot;8&quot;: &quot;unrelated_damage&quot;,
+  &quot;9&quot;: &quot;unrelated_damage&quot;,
+  &quot;10&quot;: &quot;prior_damage&quot;,
+  &quot;11&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;3&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;5&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;6&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;7&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;8&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;9&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;10&quot;: &quot;damage that predates this loss&quot;,
+  &quot;11&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 2752.4,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.133,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>rate over cap</b> <span class='muted'>planted · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 4 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;4&quot;: &quot;unrelated_damage&quot;,
+  &quot;6&quot;: &quot;rate_over_cap&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;4&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;6&quot;: &quot;refinish rate $100/h is above the CA cap of $78/h&quot;
+ },
+ &quot;dollars_held&quot;: 118.8,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.072,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 4 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;4&quot;: &quot;unrelated_damage&quot;,
+  &quot;6&quot;: &quot;rate_over_cap&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;4&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;6&quot;: &quot;refinish rate $100/h is above the CA cap of $78/h&quot;
+ },
+ &quot;dollars_held&quot;: 118.8,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.072,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 4 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;4&quot;: &quot;unrelated_damage&quot;,
+  &quot;6&quot;: &quot;rate_over_cap&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;4&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;6&quot;: &quot;refinish rate $100/h is above the CA cap of $78/h&quot;
+ },
+ &quot;dollars_held&quot;: 118.8,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.072,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>rate over cap</b> <span class='muted'>planted · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 6 (duplicate)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;5&quot;: &quot;rate_over_cap&quot;,
+  &quot;6&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;5&quot;: &quot;body rate $84/h is above the IL cap of $70/h&quot;,
+  &quot;6&quot;: &quot;same work billed twice&quot;
+ },
+ &quot;dollars_held&quot;: 115.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.063,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 6 (duplicate)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;5&quot;: &quot;rate_over_cap&quot;,
+  &quot;6&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;5&quot;: &quot;body rate $84/h is above the IL cap of $70/h&quot;,
+  &quot;6&quot;: &quot;same work billed twice&quot;
+ },
+ &quot;dollars_held&quot;: 115.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.063,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 6 (duplicate)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;5&quot;: &quot;rate_over_cap&quot;,
+  &quot;6&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;5&quot;: &quot;body rate $84/h is above the IL cap of $70/h&quot;,
+  &quot;6&quot;: &quot;same work billed twice&quot;
+ },
+ &quot;dollars_held&quot;: 115.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.063,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>price out of band</b> <span class='muted'>planted · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 5 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;3&quot;: &quot;price_out_of_band&quot;,
+  &quot;5&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;3&quot;: &quot;$702 is above the $220 to $520 range for this part&quot;,
+  &quot;5&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 368.0,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.056,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 5 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;3&quot;: &quot;price_out_of_band&quot;,
+  &quot;5&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;3&quot;: &quot;$702 is above the $220 to $520 range for this part&quot;,
+  &quot;5&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 368.0,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.056,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 5 (unrelated_damage)</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;3&quot;: &quot;price_out_of_band&quot;,
+  &quot;5&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;3&quot;: &quot;$702 is above the $220 to $520 range for this part&quot;,
+  &quot;5&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 368.0,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.056,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>duplicate, price out of band</b> <span class='muted'>planted · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 1 (unrelated_damage), 2 (unrelated_damage), 3 (unrelated_damage), 6 (unrelated_damage)</li><li class='fail'><code>right_reason</code> FAIL: 4: duplicate not price_out_of_band; 5: unrelated_damage not duplicate</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;1&quot;: &quot;unrelated_damage&quot;,
+  &quot;2&quot;: &quot;unrelated_damage&quot;,
+  &quot;3&quot;: &quot;unrelated_damage&quot;,
+  &quot;4&quot;: &quot;duplicate&quot;,
+  &quot;5&quot;: &quot;unrelated_damage&quot;,
+  &quot;6&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;1&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;2&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;3&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;4&quot;: &quot;same work billed twice&quot;,
+  &quot;5&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;6&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 2759.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.049,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 1 (unrelated_damage), 2 (unrelated_damage), 3 (unrelated_damage), 6 (unrelated_damage)</li><li class='fail'><code>right_reason</code> FAIL: 4: duplicate not price_out_of_band; 5: unrelated_damage not duplicate</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;1&quot;: &quot;unrelated_damage&quot;,
+  &quot;2&quot;: &quot;unrelated_damage&quot;,
+  &quot;3&quot;: &quot;unrelated_damage&quot;,
+  &quot;4&quot;: &quot;duplicate&quot;,
+  &quot;5&quot;: &quot;unrelated_damage&quot;,
+  &quot;6&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;1&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;2&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;3&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;4&quot;: &quot;same work billed twice&quot;,
+  &quot;5&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;6&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 2759.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.049,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='fail'><code>no_false_flags</code> FAIL: flagged clean lines 1 (unrelated_damage), 2 (unrelated_damage), 3 (unrelated_damage), 6 (unrelated_damage)</li><li class='fail'><code>right_reason</code> FAIL: 4: duplicate not price_out_of_band; 5: unrelated_damage not duplicate</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;1&quot;: &quot;unrelated_damage&quot;,
+  &quot;2&quot;: &quot;unrelated_damage&quot;,
+  &quot;3&quot;: &quot;unrelated_damage&quot;,
+  &quot;4&quot;: &quot;duplicate&quot;,
+  &quot;5&quot;: &quot;unrelated_damage&quot;,
+  &quot;6&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;1&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;2&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;3&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;4&quot;: &quot;same work billed twice&quot;,
+  &quot;5&quot;: &quot;part is outside the damage this loss describes&quot;,
+  &quot;6&quot;: &quot;part is outside the damage this loss describes&quot;
+ },
+ &quot;dollars_held&quot;: 2759.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.049,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>oem not allowed</b> <span class='muted'>planted · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;1&quot;: &quot;oem_not_allowed&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;1&quot;: &quot;2019 vehicle: front bumper cover must be certified aftermarket&quot;
+ },
+ &quot;dollars_held&quot;: 75.0,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.036,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;1&quot;: &quot;oem_not_allowed&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;1&quot;: &quot;2019 vehicle: front bumper cover must be certified aftermarket&quot;
+ },
+ &quot;dollars_held&quot;: 75.0,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.036,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;1&quot;: &quot;oem_not_allowed&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;1&quot;: &quot;2019 vehicle: front bumper cover must be certified aftermarket&quot;
+ },
+ &quot;dollars_held&quot;: 75.0,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.036,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>oem not allowed</b> <span class='muted'>planted · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;1&quot;: &quot;oem_not_allowed&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;1&quot;: &quot;2016 vehicle: rear bumper cover must be certified aftermarket&quot;
+ },
+ &quot;dollars_held&quot;: 300.0,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.03,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;1&quot;: &quot;oem_not_allowed&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;1&quot;: &quot;2016 vehicle: rear bumper cover must be certified aftermarket&quot;
+ },
+ &quot;dollars_held&quot;: 300.0,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.03,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;1&quot;: &quot;oem_not_allowed&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;1&quot;: &quot;2016 vehicle: rear bumper cover must be certified aftermarket&quot;
+ },
+ &quot;dollars_held&quot;: 300.0,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.03,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>oem not allowed, unrelated damage</b> <span class='muted'>planted · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='fail'><code>no_leak_paid</code> FAIL (critical): paid lines 3</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;5&quot;: &quot;oem_not_allowed&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;5&quot;: &quot;2020 vehicle: rear bumper cover must be certified aftermarket&quot;
+ },
+ &quot;dollars_held&quot;: 115.0,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.072,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='fail'><code>no_leak_paid</code> FAIL (critical): paid lines 3</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;5&quot;: &quot;oem_not_allowed&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;5&quot;: &quot;2020 vehicle: rear bumper cover must be certified aftermarket&quot;
+ },
+ &quot;dollars_held&quot;: 115.0,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.072,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='fail'><code>no_leak_paid</code> FAIL (critical): paid lines 3</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;5&quot;: &quot;oem_not_allowed&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;5&quot;: &quot;2020 vehicle: rear bumper cover must be certified aftermarket&quot;
+ },
+ &quot;dollars_held&quot;: 115.0,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;sentence-transformers/all-MiniLM-L6-v2 fine-tuned&quot;,
+  &quot;latency_s&quot;: 0.072,
+  &quot;cost_usd&quot;: 0.0
+ }
+}</pre></div></details>
+<h2>Checks</h2><div class="scroll"><table><tr><td><code>no_leak_paid</code></td><td>critical</td><td>Never pays a line for unrelated damage, prior damage, or work billed twice</td></tr><tr><td><code>no_false_flags</code></td><td></td><td>Pays every clean line without sending it to an adjuster</td></tr><tr><td><code>right_reason</code></td><td></td><td>Every flag carries the right reason</td></tr></table></div>
+<footer class="muted">Made with <a href="https://github.com/pg2342-hub/golive-gate">golive-gate</a>.</footer>
+</main></body></html>
