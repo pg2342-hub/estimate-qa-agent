@@ -66,7 +66,7 @@
         "model": "Corolla"
       },
       "state": "CA",
-      "description": "Another driver backed into the insured in a lot. Damage is to the back of the vehicle. Photos also show an older dent on the right fender that was there before this loss.",
+      "description": "Another driver backed into the insured in a lot. Damage is to the whole rear. Photos also show an older dent on the right fender that was there before this loss.",
       "lines": [
         {
           "line": 1,
@@ -136,7 +136,7 @@
         "model": "Malibu"
       },
       "state": "TX",
-      "description": "Insured hit the vehicle ahead in stop-and-go traffic. Damage is to the front end and the left doors.",
+      "description": "Insured hit the vehicle ahead in stop-and-go traffic. Damage is to the front of the vehicle and the whole left side.",
       "lines": [
         {
           "line": 1,
@@ -209,7 +209,7 @@
         "model": "Fusion"
       },
       "state": "CA",
-      "description": "Loss: Insured hit the vehicle ahead in stop-and-go traffic. Impact to the front end and the left doors.",
+      "description": "Loss: Insured hit the vehicle ahead in stop-and-go traffic. Impact to the front of the vehicle and the whole left side.",
       "lines": [
         {
           "line": 1,

@@ -28,10 +28,10 @@ STRUCTURAL = {"front bumper reinforcement", "rear bumper reinforcement", "radiat
 POOLS = {
     "train": {
         "zone": {
-            "front": ["the front bumper area", "the front end", "the front of the vehicle"],
-            "rear": ["the rear bumper area", "the rear end", "the back of the vehicle"],
-            "left": ["the left side", "the left doors", "the left-hand side"],
-            "right": ["the right side", "the right doors", "the right-hand side"],
+            "front": ["the front end", "the front of the vehicle", "the whole front"],
+            "rear": ["the rear end", "the back of the vehicle", "the whole rear"],
+            "left": ["the left side", "the whole left side", "the left-hand side"],
+            "right": ["the right side", "the whole right side", "the right-hand side"],
         },
         "story": {
             "front": ["Insured hit the vehicle ahead in stop-and-go traffic.", "Insured struck a pole while parking."],
@@ -61,10 +61,10 @@ POOLS = {
     },
     "eval": {
         "zone": {
-            "front": ["the nose of the car", "the grille and headlight area", "the leading edge"],
-            "rear": ["the tail end", "the trunk and bumper area", "the rear fascia area"],
-            "left": ["the driver side", "the driver-side doors", "the driver's flank"],
-            "right": ["the passenger side", "the passenger doors", "the passenger flank"],
+            "front": ["the nose of the car", "the entire nose", "the leading edge of the car"],
+            "rear": ["the tail end", "the entire tail end", "the very back of the car"],
+            "left": ["the driver side", "the whole driver side", "the driver's flank"],
+            "right": ["the passenger side", "the whole passenger side", "the passenger flank"],
         },
         "story": {
             "front": ["Claimant says the insured ran into her at a four-way stop.", "Insured slid on ice into a guardrail."],
@@ -72,7 +72,7 @@ POOLS = {
             "left": ["A delivery van brushed the insured car in a narrow alley.", "Insured's car was struck by a door-swinging neighbor vehicle."],
             "right": ["Insured misjudged a parking structure ramp wall.", "A scooter rider fell against the insured car."],
         },
-        "frame": ["{story} Adjuster notes put the damage on {zones}.", "Per the FNOL call: {story} Harm is limited to {zones}.", "{story} Field photos: {zones} affected."],
+        "frame": ["{story} Adjuster notes put the damage on {zones}.", "Per the FNOL call: {story} Harm is to {zones}.", "{story} Field photos: {zones} affected."],
         "prior": [
             "Field photos show rust and an old crease on the {panel}, predating this claim.",
             "The {panel} damage appears in a 2025 inspection photo, so it is pre-existing.",
