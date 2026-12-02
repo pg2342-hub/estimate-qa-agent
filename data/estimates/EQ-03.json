@@ -1,0 +1,47 @@
+{
+  "id": "EQ-03",
+  "vehicle": {
+    "year": 2019,
+    "make": "Chevrolet",
+    "model": "Cruze"
+  },
+  "state": "IL",
+  "description": "Insured slid on ice into a guardrail. Adjuster notes put the damage on the nose of the car and the passenger flank.",
+  "lines": [
+    {
+      "line": 1,
+      "op": "Refinish",
+      "part": "Front fascia",
+      "labor_type": "refinish",
+      "hours": 2.1,
+      "rate": 66
+    },
+    {
+      "line": 2,
+      "op": "Refinish",
+      "part": "PASSENGER-SIDE FENDER",
+      "labor_type": "refinish",
+      "hours": 1.7,
+      "rate": 64
+    },
+    {
+      "line": 3,
+      "op": "Repair",
+      "part": "FRT BUMPER COVER",
+      "labor_type": "body",
+      "hours": 1.9,
+      "rate": 68
+    },
+    {
+      "line": 4,
+      "op": "Replace",
+      "part": "Passenger-side fender",
+      "part_code": "RF-117",
+      "part_type": "Aftermarket",
+      "price": 151.0,
+      "labor_type": "body",
+      "hours": 0.9,
+      "rate": 64
+    }
+  ]
+}

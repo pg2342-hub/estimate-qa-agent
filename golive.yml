@@ -1,0 +1,6 @@
+name: Estimate review go-live gate
+cases: data/eval_cases.jsonl
+checks: checks:checks
+agent: agent:keyword_reader
+gate: gate.yml
+runs: 3

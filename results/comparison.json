@@ -1,0 +1,370 @@
+{
+  "readers": [
+    {
+      "key": "keyword",
+      "name": "Keyword rules",
+      "decision": "no-go",
+      "by_run": [
+        {
+          "run": 1,
+          "passed": 18,
+          "total": 30,
+          "critical": 12
+        },
+        {
+          "run": 2,
+          "passed": 18,
+          "total": 30,
+          "critical": 12
+        },
+        {
+          "run": 3,
+          "passed": 18,
+          "total": 30,
+          "critical": 12
+        }
+      ],
+      "reading_lines_caught": 18,
+      "reading_lines_planted": 72,
+      "clean_lines_wrongly_flagged": 0,
+      "clean_lines": 453,
+      "mean_cost_usd": 0.0,
+      "median_latency_s": 0.0,
+      "squares": {
+        "EQ-01": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-02": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-03": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-04": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-05": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-06": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-07": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-08": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-09": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-10": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-11": [
+          "critical",
+          "critical",
+          "critical"
+        ],
+        "EQ-12": [
+          "critical",
+          "critical",
+          "critical"
+        ],
+        "EQ-13": [
+          "critical",
+          "critical",
+          "critical"
+        ],
+        "EQ-14": [
+          "critical",
+          "critical",
+          "critical"
+        ],
+        "EQ-15": [
+          "critical",
+          "critical",
+          "critical"
+        ],
+        "EQ-16": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-17": [
+          "critical",
+          "critical",
+          "critical"
+        ],
+        "EQ-18": [
+          "critical",
+          "critical",
+          "critical"
+        ],
+        "EQ-19": [
+          "critical",
+          "critical",
+          "critical"
+        ],
+        "EQ-20": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-21": [
+          "critical",
+          "critical",
+          "critical"
+        ],
+        "EQ-22": [
+          "critical",
+          "critical",
+          "critical"
+        ],
+        "EQ-23": [
+          "critical",
+          "critical",
+          "critical"
+        ],
+        "EQ-24": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-25": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-26": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-27": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-28": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-29": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-30": [
+          "critical",
+          "critical",
+          "critical"
+        ]
+      }
+    },
+    {
+      "key": "small",
+      "name": "Fine-tuned MiniLM",
+      "decision": "go",
+      "by_run": [
+        {
+          "run": 1,
+          "passed": 30,
+          "total": 30,
+          "critical": 0
+        },
+        {
+          "run": 2,
+          "passed": 30,
+          "total": 30,
+          "critical": 0
+        },
+        {
+          "run": 3,
+          "passed": 30,
+          "total": 30,
+          "critical": 0
+        }
+      ],
+      "reading_lines_caught": 72,
+      "reading_lines_planted": 72,
+      "clean_lines_wrongly_flagged": 0,
+      "clean_lines": 453,
+      "mean_cost_usd": 0,
+      "median_latency_s": 0.01,
+      "squares": {
+        "EQ-01": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-02": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-03": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-04": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-05": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-06": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-07": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-08": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-09": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-10": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-11": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-12": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-13": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-14": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-15": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-16": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-17": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-18": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-19": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-20": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-21": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-22": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-23": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-24": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-25": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-26": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-27": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-28": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-29": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "EQ-30": [
+          "pass",
+          "pass",
+          "pass"
+        ]
+      }
+    }
+  ]
+}

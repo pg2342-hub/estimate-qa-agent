@@ -1,0 +1,63 @@
+{
+  "id": "EQ-09",
+  "vehicle": {
+    "year": 2024,
+    "make": "Honda",
+    "model": "Accord"
+  },
+  "state": "CA",
+  "description": "Per the FNOL call: Claimant says the insured ran into her at a four-way stop. Harm is limited to the grille and headlight area.",
+  "lines": [
+    {
+      "line": 1,
+      "op": "Blend",
+      "part": "DRIVER-SIDE FENDER",
+      "labor_type": "refinish",
+      "hours": 1.0,
+      "rate": 74
+    },
+    {
+      "line": 2,
+      "op": "Refinish",
+      "part": "Front fascia",
+      "labor_type": "refinish",
+      "hours": 2.4,
+      "rate": 74
+    },
+    {
+      "line": 3,
+      "op": "Replace",
+      "part": "FRT impact bar",
+      "part_code": "FBR-102",
+      "part_type": "OEM",
+      "price": 489.0,
+      "labor_type": "mechanical",
+      "hours": 1.7,
+      "rate": 137
+    },
+    {
+      "line": 4,
+      "op": "Repair",
+      "part": "HOOD",
+      "labor_type": "body",
+      "hours": 1.4,
+      "rate": 72
+    },
+    {
+      "line": 5,
+      "op": "Refinish",
+      "part": "HOOD",
+      "labor_type": "refinish",
+      "hours": 1.4,
+      "rate": 70
+    },
+    {
+      "line": 6,
+      "op": "Repair",
+      "part": "Front fascia",
+      "labor_type": "body",
+      "hours": 0.9,
+      "rate": 78
+    }
+  ]
+}

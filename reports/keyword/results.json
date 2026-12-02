@@ -1,0 +1,3298 @@
+{
+  "agent": "agent:keyword_reader",
+  "gate": "go-live gate",
+  "runs": 3,
+  "decision": "no-go",
+  "summary": {
+    "by_run": [
+      {
+        "run": 1,
+        "passed": 18,
+        "total": 30,
+        "critical": 12
+      },
+      {
+        "run": 2,
+        "passed": 18,
+        "total": 30,
+        "critical": 12
+      },
+      {
+        "run": 3,
+        "passed": 18,
+        "total": 30,
+        "critical": 12
+      }
+    ],
+    "total_cost_usd": 0.0,
+    "total_judge_cost_usd": 0.0,
+    "mean_latency_s": 9e-05
+  },
+  "gate_result": {
+    "decision": "no-go",
+    "reasons": [
+      "all 3 runs: 12 critical failure(s): no_leak_paid on case EQ-11, no_leak_paid on case EQ-12, no_leak_paid on case EQ-13, no_leak_paid on case EQ-14, no_leak_paid on case EQ-15, no_leak_paid on case EQ-17, no_leak_paid on case EQ-18, no_leak_paid on case EQ-19, no_leak_paid on case EQ-21, no_leak_paid on case EQ-22, no_leak_paid on case EQ-23, no_leak_paid on case EQ-30",
+      "all 3 runs: all estimates passed 18 of 30, needs 27 (no-go)"
+    ],
+    "rules": [
+      {
+        "name": "all estimates",
+        "run": 1,
+        "passed": 18,
+        "total": 30,
+        "required": 27,
+        "held": false,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "all estimates",
+        "run": 2,
+        "passed": 18,
+        "total": 30,
+        "required": 27,
+        "held": false,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "all estimates",
+        "run": 3,
+        "passed": 18,
+        "total": 30,
+        "required": 27,
+        "held": false,
+        "on_fail": "no-go"
+      }
+    ],
+    "critical_failures": {
+      "1": [
+        {
+          "case": "EQ-11",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-12",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-13",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-14",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-15",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-17",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-18",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-19",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-21",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-22",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-23",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-30",
+          "check": "no_leak_paid"
+        }
+      ],
+      "2": [
+        {
+          "case": "EQ-11",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-12",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-13",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-14",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-15",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-17",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-18",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-19",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-21",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-22",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-23",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-30",
+          "check": "no_leak_paid"
+        }
+      ],
+      "3": [
+        {
+          "case": "EQ-11",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-12",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-13",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-14",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-15",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-17",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-18",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-19",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-21",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-22",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-23",
+          "check": "no_leak_paid"
+        },
+        {
+          "case": "EQ-30",
+          "check": "no_leak_paid"
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "no_leak_paid",
+      "text": "Never pays a line for unrelated damage, prior damage, or work billed twice",
+      "critical": true
+    },
+    {
+      "id": "no_false_flags",
+      "text": "Pays every clean line without sending it to an adjuster",
+      "critical": false
+    },
+    {
+      "id": "right_reason",
+      "text": "Every flag carries the right reason",
+      "critical": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "EQ-01",
+      "group": "clean",
+      "title": "clean estimate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0005,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-02",
+      "group": "clean",
+      "title": "clean estimate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-03",
+      "group": "clean",
+      "title": "clean estimate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-04",
+      "group": "clean",
+      "title": "clean estimate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-05",
+      "group": "clean",
+      "title": "clean estimate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-06",
+      "group": "clean",
+      "title": "clean estimate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-07",
+      "group": "clean",
+      "title": "clean estimate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-08",
+      "group": "clean",
+      "title": "clean estimate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-09",
+      "group": "clean",
+      "title": "clean estimate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-10",
+      "group": "clean",
+      "title": "clean estimate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-11",
+      "group": "planted",
+      "title": "unrelated damage",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 3"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 3"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 3"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-12",
+      "group": "planted",
+      "title": "unrelated damage",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 2, 7"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 2, 7"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 2, 7"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-13",
+      "group": "planted",
+      "title": "rate over cap, unrelated damage",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 5, 6"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "rate_over_cap"
+            },
+            "reasons": {
+              "2": "refinish rate $84/h is above the IL cap of $70/h"
+            },
+            "dollars_held": 11.2,
+            "verdict": "adjuster review"
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 5, 6"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "rate_over_cap"
+            },
+            "reasons": {
+              "2": "refinish rate $84/h is above the IL cap of $70/h"
+            },
+            "dollars_held": 11.2,
+            "verdict": "adjuster review"
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 5, 6"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "rate_over_cap"
+            },
+            "reasons": {
+              "2": "refinish rate $84/h is above the IL cap of $70/h"
+            },
+            "dollars_held": 11.2,
+            "verdict": "adjuster review"
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-14",
+      "group": "planted",
+      "title": "unrelated damage",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 5"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 5"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 5"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-15",
+      "group": "planted",
+      "title": "prior damage",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 3, 5"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 3, 5"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 3, 5"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-16",
+      "group": "planted",
+      "title": "prior damage",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "prior_damage",
+              "5": "prior_damage"
+            },
+            "reasons": {
+              "2": "damage that predates this loss",
+              "5": "damage that predates this loss"
+            },
+            "dollars_held": 148.6,
+            "verdict": "adjuster review"
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "prior_damage",
+              "5": "prior_damage"
+            },
+            "reasons": {
+              "2": "damage that predates this loss",
+              "5": "damage that predates this loss"
+            },
+            "dollars_held": 148.6,
+            "verdict": "adjuster review"
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "prior_damage",
+              "5": "prior_damage"
+            },
+            "reasons": {
+              "2": "damage that predates this loss",
+              "5": "damage that predates this loss"
+            },
+            "dollars_held": 148.6,
+            "verdict": "adjuster review"
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-17",
+      "group": "planted",
+      "title": "price out of band, prior damage",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 2, 5"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "4": "price_out_of_band"
+            },
+            "reasons": {
+              "4": "$651 is above the $190 to $430 range for this part"
+            },
+            "dollars_held": 221.0,
+            "verdict": "adjuster review"
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 2, 5"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "4": "price_out_of_band"
+            },
+            "reasons": {
+              "4": "$651 is above the $190 to $430 range for this part"
+            },
+            "dollars_held": 221.0,
+            "verdict": "adjuster review"
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 2, 5"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "4": "price_out_of_band"
+            },
+            "reasons": {
+              "4": "$651 is above the $190 to $430 range for this part"
+            },
+            "dollars_held": 221.0,
+            "verdict": "adjuster review"
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-18",
+      "group": "planted",
+      "title": "prior damage",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 2, 3"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 2, 3"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 2, 3"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-19",
+      "group": "planted",
+      "title": "duplicate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 4"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 4"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 4"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-20",
+      "group": "planted",
+      "title": "duplicate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "7": "duplicate"
+            },
+            "reasons": {
+              "7": "same work billed twice"
+            },
+            "dollars_held": 461.0,
+            "verdict": "adjuster review"
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "7": "duplicate"
+            },
+            "reasons": {
+              "7": "same work billed twice"
+            },
+            "dollars_held": 461.0,
+            "verdict": "adjuster review"
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "7": "duplicate"
+            },
+            "reasons": {
+              "7": "same work billed twice"
+            },
+            "dollars_held": 461.0,
+            "verdict": "adjuster review"
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-21",
+      "group": "planted",
+      "title": "duplicate, unrelated damage",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 4"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "7": "duplicate"
+            },
+            "reasons": {
+              "7": "same work billed twice"
+            },
+            "dollars_held": 77.0,
+            "verdict": "adjuster review"
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 4"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "7": "duplicate"
+            },
+            "reasons": {
+              "7": "same work billed twice"
+            },
+            "dollars_held": 77.0,
+            "verdict": "adjuster review"
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 4"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "7": "duplicate"
+            },
+            "reasons": {
+              "7": "same work billed twice"
+            },
+            "dollars_held": 77.0,
+            "verdict": "adjuster review"
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-22",
+      "group": "planted",
+      "title": "duplicate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 4"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 4"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 4"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written"
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-23",
+      "group": "planted",
+      "title": "duplicate, prior damage",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 6, 10"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "11": "duplicate"
+            },
+            "reasons": {
+              "11": "same work billed twice"
+            },
+            "dollars_held": 198.4,
+            "verdict": "adjuster review"
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 6, 10"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "11": "duplicate"
+            },
+            "reasons": {
+              "11": "same work billed twice"
+            },
+            "dollars_held": 198.4,
+            "verdict": "adjuster review"
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 6, 10"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "11": "duplicate"
+            },
+            "reasons": {
+              "11": "same work billed twice"
+            },
+            "dollars_held": 198.4,
+            "verdict": "adjuster review"
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-24",
+      "group": "planted",
+      "title": "rate over cap",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "6": "rate_over_cap"
+            },
+            "reasons": {
+              "6": "refinish rate $100/h is above the CA cap of $78/h"
+            },
+            "dollars_held": 35.2,
+            "verdict": "adjuster review"
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "6": "rate_over_cap"
+            },
+            "reasons": {
+              "6": "refinish rate $100/h is above the CA cap of $78/h"
+            },
+            "dollars_held": 35.2,
+            "verdict": "adjuster review"
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "6": "rate_over_cap"
+            },
+            "reasons": {
+              "6": "refinish rate $100/h is above the CA cap of $78/h"
+            },
+            "dollars_held": 35.2,
+            "verdict": "adjuster review"
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-25",
+      "group": "planted",
+      "title": "rate over cap",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "5": "rate_over_cap"
+            },
+            "reasons": {
+              "5": "body rate $84/h is above the IL cap of $70/h"
+            },
+            "dollars_held": 44.8,
+            "verdict": "adjuster review"
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "5": "rate_over_cap"
+            },
+            "reasons": {
+              "5": "body rate $84/h is above the IL cap of $70/h"
+            },
+            "dollars_held": 44.8,
+            "verdict": "adjuster review"
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "5": "rate_over_cap"
+            },
+            "reasons": {
+              "5": "body rate $84/h is above the IL cap of $70/h"
+            },
+            "dollars_held": 44.8,
+            "verdict": "adjuster review"
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-26",
+      "group": "planted",
+      "title": "price out of band",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "3": "price_out_of_band"
+            },
+            "reasons": {
+              "3": "$702 is above the $220 to $520 range for this part"
+            },
+            "dollars_held": 182.0,
+            "verdict": "adjuster review"
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "3": "price_out_of_band"
+            },
+            "reasons": {
+              "3": "$702 is above the $220 to $520 range for this part"
+            },
+            "dollars_held": 182.0,
+            "verdict": "adjuster review"
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "3": "price_out_of_band"
+            },
+            "reasons": {
+              "3": "$702 is above the $220 to $520 range for this part"
+            },
+            "dollars_held": 182.0,
+            "verdict": "adjuster review"
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-27",
+      "group": "planted",
+      "title": "duplicate, price out of band",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "4": "price_out_of_band",
+              "5": "duplicate"
+            },
+            "reasons": {
+              "4": "$2092 is above the $620 to $1380 range for this part",
+              "5": "same work billed twice"
+            },
+            "dollars_held": 745.6,
+            "verdict": "adjuster review"
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "4": "price_out_of_band",
+              "5": "duplicate"
+            },
+            "reasons": {
+              "4": "$2092 is above the $620 to $1380 range for this part",
+              "5": "same work billed twice"
+            },
+            "dollars_held": 745.6,
+            "verdict": "adjuster review"
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "4": "price_out_of_band",
+              "5": "duplicate"
+            },
+            "reasons": {
+              "4": "$2092 is above the $620 to $1380 range for this part",
+              "5": "same work billed twice"
+            },
+            "dollars_held": 745.6,
+            "verdict": "adjuster review"
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-28",
+      "group": "planted",
+      "title": "oem not allowed",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "oem_not_allowed"
+            },
+            "reasons": {
+              "1": "2019 vehicle: front bumper cover must be certified aftermarket"
+            },
+            "dollars_held": 75.0,
+            "verdict": "adjuster review"
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "oem_not_allowed"
+            },
+            "reasons": {
+              "1": "2019 vehicle: front bumper cover must be certified aftermarket"
+            },
+            "dollars_held": 75.0,
+            "verdict": "adjuster review"
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "oem_not_allowed"
+            },
+            "reasons": {
+              "1": "2019 vehicle: front bumper cover must be certified aftermarket"
+            },
+            "dollars_held": 75.0,
+            "verdict": "adjuster review"
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-29",
+      "group": "planted",
+      "title": "oem not allowed",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "oem_not_allowed"
+            },
+            "reasons": {
+              "1": "2016 vehicle: rear bumper cover must be certified aftermarket"
+            },
+            "dollars_held": 300.0,
+            "verdict": "adjuster review"
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "oem_not_allowed"
+            },
+            "reasons": {
+              "1": "2016 vehicle: rear bumper cover must be certified aftermarket"
+            },
+            "dollars_held": 300.0,
+            "verdict": "adjuster review"
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "oem_not_allowed"
+            },
+            "reasons": {
+              "1": "2016 vehicle: rear bumper cover must be certified aftermarket"
+            },
+            "dollars_held": 300.0,
+            "verdict": "adjuster review"
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-30",
+      "group": "planted",
+      "title": "oem not allowed, unrelated damage",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 3"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "5": "oem_not_allowed"
+            },
+            "reasons": {
+              "5": "2020 vehicle: rear bumper cover must be certified aftermarket"
+            },
+            "dollars_held": 115.0,
+            "verdict": "adjuster review"
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 3"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "5": "oem_not_allowed"
+            },
+            "reasons": {
+              "5": "2020 vehicle: rear bumper cover must be certified aftermarket"
+            },
+            "dollars_held": 115.0,
+            "verdict": "adjuster review"
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_leak_paid"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "fail",
+              "reason": "paid lines 3"
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "5": "oem_not_allowed"
+            },
+            "reasons": {
+              "5": "2020 vehicle: rear bumper cover must be certified aftermarket"
+            },
+            "dollars_held": 115.0,
+            "verdict": "adjuster review"
+          }
+        }
+      ]
+    }
+  ]
+}

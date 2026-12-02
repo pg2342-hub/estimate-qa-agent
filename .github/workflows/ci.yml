@@ -1,0 +1,25 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Tests
+        run: python -m pytest -q tests
+      - name: Keyword reader (expected NO-GO)
+        run: golive run golive.yml --agent agent:keyword_reader --out reports/keyword || true
+      - name: Gate on the recorded runs
+        run: |
+          for a in claude_zero claude_few; do
+            if [ -f runs/$a/eval_run3.jsonl ]; then golive run golive.yml --agent agent:$a --out reports/$a || true; fi
+          done
+          if [ -f runs/small/eval_run1.jsonl ]; then golive run golive.yml --agent agent:small_finetuned --out reports/small || true; fi
+      - name: Comparison table
+        run: python scripts/compare.py

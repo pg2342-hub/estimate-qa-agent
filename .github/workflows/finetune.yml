@@ -1,0 +1,33 @@
+name: fine-tune
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  train:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install (CPU torch)
+        run: |
+          pip install -r requirements.txt
+          pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install transformers==4.46.3 numpy
+      - name: Fine-tune on CPU and label the graded estimates
+        run: python scripts/finetune.py
+      - name: Grade
+        run: |
+          golive run golive.yml --agent agent:small_finetuned --out reports/small || true
+          python scripts/compare.py
+      - name: Commit the predictions
+        run: |
+          git config user.name "Pranav Gudise"
+          git config user.email "273664482+pg2342-hub@users.noreply.github.com"
+          git add runs reports results
+          git commit -m "Record the fine-tuned model's labels" || echo "nothing to commit"
+          git pull --rebase origin main
+          git push

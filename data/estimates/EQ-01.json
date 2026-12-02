@@ -1,0 +1,69 @@
+{
+  "id": "EQ-01",
+  "vehicle": {
+    "year": 2022,
+    "make": "Nissan",
+    "model": "Altima"
+  },
+  "state": "TX",
+  "description": "Claimant says the insured ran into her at a four-way stop. Field photos: the nose of the car affected.",
+  "lines": [
+    {
+      "line": 1,
+      "op": "Replace",
+      "part": "RADIATOR SUPPORT",
+      "part_code": "RS-113",
+      "part_type": "OEM",
+      "price": 486.0,
+      "labor_type": "mechanical",
+      "hours": 1.7,
+      "rate": 112
+    },
+    {
+      "line": 2,
+      "op": "Blend",
+      "part": "PASSENGER-SIDE FENDER",
+      "labor_type": "refinish",
+      "hours": 1.4,
+      "rate": 60
+    },
+    {
+      "line": 3,
+      "op": "Refinish",
+      "part": "FRT BUMPER COVER",
+      "labor_type": "refinish",
+      "hours": 1.9,
+      "rate": 60
+    },
+    {
+      "line": 4,
+      "op": "Replace",
+      "part": "Grille",
+      "part_code": "G-103",
+      "part_type": "Aftermarket",
+      "price": 139.0,
+      "labor_type": "body",
+      "hours": 1.6,
+      "rate": 60
+    },
+    {
+      "line": 5,
+      "op": "Replace",
+      "part": "FRT impact bar",
+      "part_code": "FBR-102",
+      "part_type": "OEM",
+      "price": 505.0,
+      "labor_type": "mechanical",
+      "hours": 2.8,
+      "rate": 116
+    },
+    {
+      "line": 6,
+      "op": "Repair",
+      "part": "Front fascia",
+      "labor_type": "body",
+      "hours": 2.4,
+      "rate": 58
+    }
+  ]
+}

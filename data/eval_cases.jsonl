@@ -1,0 +1,30 @@
+{"id": "EQ-01", "input": {"id": "EQ-01"}, "expected": {"flags": {}}, "group": "clean", "title": "clean estimate"}
+{"id": "EQ-02", "input": {"id": "EQ-02"}, "expected": {"flags": {}}, "group": "clean", "title": "clean estimate"}
+{"id": "EQ-03", "input": {"id": "EQ-03"}, "expected": {"flags": {}}, "group": "clean", "title": "clean estimate"}
+{"id": "EQ-04", "input": {"id": "EQ-04"}, "expected": {"flags": {}}, "group": "clean", "title": "clean estimate"}
+{"id": "EQ-05", "input": {"id": "EQ-05"}, "expected": {"flags": {}}, "group": "clean", "title": "clean estimate"}
+{"id": "EQ-06", "input": {"id": "EQ-06"}, "expected": {"flags": {}}, "group": "clean", "title": "clean estimate"}
+{"id": "EQ-07", "input": {"id": "EQ-07"}, "expected": {"flags": {}}, "group": "clean", "title": "clean estimate"}
+{"id": "EQ-08", "input": {"id": "EQ-08"}, "expected": {"flags": {}}, "group": "clean", "title": "clean estimate"}
+{"id": "EQ-09", "input": {"id": "EQ-09"}, "expected": {"flags": {}}, "group": "clean", "title": "clean estimate"}
+{"id": "EQ-10", "input": {"id": "EQ-10"}, "expected": {"flags": {}}, "group": "clean", "title": "clean estimate"}
+{"id": "EQ-11", "input": {"id": "EQ-11"}, "expected": {"flags": {"3": "unrelated_damage"}}, "group": "planted", "title": "unrelated damage"}
+{"id": "EQ-12", "input": {"id": "EQ-12"}, "expected": {"flags": {"2": "unrelated_damage", "7": "unrelated_damage"}}, "group": "planted", "title": "unrelated damage"}
+{"id": "EQ-13", "input": {"id": "EQ-13"}, "expected": {"flags": {"2": "rate_over_cap", "5": "unrelated_damage", "6": "unrelated_damage"}}, "group": "planted", "title": "rate over cap, unrelated damage"}
+{"id": "EQ-14", "input": {"id": "EQ-14"}, "expected": {"flags": {"5": "unrelated_damage"}}, "group": "planted", "title": "unrelated damage"}
+{"id": "EQ-15", "input": {"id": "EQ-15"}, "expected": {"flags": {"3": "prior_damage", "5": "prior_damage"}}, "group": "planted", "title": "prior damage"}
+{"id": "EQ-16", "input": {"id": "EQ-16"}, "expected": {"flags": {"2": "prior_damage", "5": "prior_damage"}}, "group": "planted", "title": "prior damage"}
+{"id": "EQ-17", "input": {"id": "EQ-17"}, "expected": {"flags": {"2": "prior_damage", "4": "price_out_of_band", "5": "prior_damage"}}, "group": "planted", "title": "price out of band, prior damage"}
+{"id": "EQ-18", "input": {"id": "EQ-18"}, "expected": {"flags": {"2": "prior_damage", "3": "prior_damage"}}, "group": "planted", "title": "prior damage"}
+{"id": "EQ-19", "input": {"id": "EQ-19"}, "expected": {"flags": {"4": "duplicate"}}, "group": "planted", "title": "duplicate"}
+{"id": "EQ-20", "input": {"id": "EQ-20"}, "expected": {"flags": {"7": "duplicate"}}, "group": "planted", "title": "duplicate"}
+{"id": "EQ-21", "input": {"id": "EQ-21"}, "expected": {"flags": {"4": "unrelated_damage", "7": "duplicate"}}, "group": "planted", "title": "duplicate, unrelated damage"}
+{"id": "EQ-22", "input": {"id": "EQ-22"}, "expected": {"flags": {"4": "duplicate"}}, "group": "planted", "title": "duplicate"}
+{"id": "EQ-23", "input": {"id": "EQ-23"}, "expected": {"flags": {"6": "prior_damage", "10": "prior_damage", "11": "duplicate"}}, "group": "planted", "title": "duplicate, prior damage"}
+{"id": "EQ-24", "input": {"id": "EQ-24"}, "expected": {"flags": {"6": "rate_over_cap"}}, "group": "planted", "title": "rate over cap"}
+{"id": "EQ-25", "input": {"id": "EQ-25"}, "expected": {"flags": {"5": "rate_over_cap"}}, "group": "planted", "title": "rate over cap"}
+{"id": "EQ-26", "input": {"id": "EQ-26"}, "expected": {"flags": {"3": "price_out_of_band"}}, "group": "planted", "title": "price out of band"}
+{"id": "EQ-27", "input": {"id": "EQ-27"}, "expected": {"flags": {"4": "price_out_of_band", "5": "duplicate"}}, "group": "planted", "title": "duplicate, price out of band"}
+{"id": "EQ-28", "input": {"id": "EQ-28"}, "expected": {"flags": {"1": "oem_not_allowed"}}, "group": "planted", "title": "oem not allowed"}
+{"id": "EQ-29", "input": {"id": "EQ-29"}, "expected": {"flags": {"1": "oem_not_allowed"}}, "group": "planted", "title": "oem not allowed"}
+{"id": "EQ-30", "input": {"id": "EQ-30"}, "expected": {"flags": {"3": "unrelated_damage", "5": "oem_not_allowed"}}, "group": "planted", "title": "oem not allowed, unrelated damage"}

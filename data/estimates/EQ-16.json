@@ -1,0 +1,90 @@
+{
+  "id": "EQ-16",
+  "vehicle": {
+    "year": 2020,
+    "make": "Toyota",
+    "model": "Camry"
+  },
+  "state": "TX",
+  "description": "Per the FNOL call: Insured's car was struck by a door-swinging neighbor vehicle. Harm is limited to the driver's flank. The passenger-side fender damage appears in a 2025 inspection photo, so it is pre-existing.",
+  "lines": [
+    {
+      "line": 1,
+      "op": "Replace",
+      "part": "DRIVER FRONT DOOR",
+      "part_code": "LFD-106",
+      "part_type": "OEM",
+      "price": 820.0,
+      "labor_type": "body",
+      "hours": 1.2,
+      "rate": 56
+    },
+    {
+      "line": 2,
+      "op": "Repair",
+      "part": "Passenger-side fender",
+      "labor_type": "body",
+      "hours": 1.5,
+      "rate": 58
+    },
+    {
+      "line": 3,
+      "op": "Blend",
+      "part": "DRIVER-SIDE FENDER",
+      "labor_type": "refinish",
+      "hours": 0.9,
+      "rate": 54
+    },
+    {
+      "line": 4,
+      "op": "Replace",
+      "part": "DRIVER REAR DOOR",
+      "part_code": "LRD-110",
+      "part_type": "OEM",
+      "price": 856.0,
+      "labor_type": "body",
+      "hours": 1.8,
+      "rate": 62
+    },
+    {
+      "line": 5,
+      "op": "Refinish",
+      "part": "Passenger-side fender",
+      "labor_type": "refinish",
+      "hours": 1.1,
+      "rate": 56
+    },
+    {
+      "line": 6,
+      "op": "Refinish",
+      "part": "DRIVER FRONT DOOR",
+      "labor_type": "refinish",
+      "hours": 2.4,
+      "rate": 60
+    },
+    {
+      "line": 7,
+      "op": "Refinish",
+      "part": "Driver rocker",
+      "labor_type": "refinish",
+      "hours": 1.9,
+      "rate": 56
+    },
+    {
+      "line": 8,
+      "op": "Repair",
+      "part": "DRIVER ROCKER",
+      "labor_type": "body",
+      "hours": 1.4,
+      "rate": 60
+    },
+    {
+      "line": 9,
+      "op": "Refinish",
+      "part": "DRIVER REAR DOOR",
+      "labor_type": "refinish",
+      "hours": 0.8,
+      "rate": 56
+    }
+  ]
+}
