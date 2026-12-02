@@ -27,7 +27,7 @@ from estimateqa.generate import line_text, make_estimate  # noqa: E402
 from estimateqa.reference import JUDGMENT_LABELS  # noqa: E402
 
 BASE = "sentence-transformers/all-MiniLM-L6-v2"
-MAX_LEN, EPOCHS, BATCH, LR, OK_KEEP, SEED = 320, 4, 16, 5e-5, 1800, 13
+MAX_LEN, EPOCHS, BATCH, LR, OK_KEEP, SEED = 320, 10, 16, 8e-5, 1800, 13
 OUT = ROOT / "runs" / "small"
 
 

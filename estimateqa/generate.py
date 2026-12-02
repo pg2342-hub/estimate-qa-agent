@@ -268,5 +268,5 @@ def line_text(est: dict, line: dict) -> str:
     """How one line is shown to the small model: the claim, the line, and the other parts billed."""
     v = est["vehicle"]
     others = "; ".join(f"{o['line']} {o['op']} {o['part']}" for o in est["lines"] if o["line"] != line["line"])
-    return (f"Loss: {est['description']} | Vehicle: {v['year']} {v['make']} {v['model']} | "
-            f"Line {line['line']}: {line['op']} {line['part']} | Other lines: {others}")
+    return (f"Line {line['line']}: {line['op']} {line['part']} | Loss: {est['description']} | "
+            f"Vehicle: {v['year']} {v['make']} {v['model']} | Other lines: {others}")
