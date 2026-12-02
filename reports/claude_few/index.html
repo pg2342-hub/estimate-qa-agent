@@ -1,0 +1,1430 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>go-live gate: GO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#111;--bg:#fff;--muted:#666;--line:#ddd;--soft:#f5f5f5}
+@media (prefers-color-scheme:dark){:root{--fg:#eee;--bg:#111;--muted:#999;--line:#333;--soft:#1b1b1b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:15px/1.5 Inter,system-ui,sans-serif}main{max-width:880px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:18px;margin:32px 0 8px}
+.decision{display:inline-block;border:2px solid var(--fg);padding:2px 10px;font-weight:700;margin-left:6px}
+.muted{color:var(--muted)}table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:left;border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.scroll{overflow-x:auto}details{border-bottom:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer}.mark{display:inline-block;width:18px;font-weight:700}.bad{color:var(--fg)}
+.run{margin:8px 0 8px 22px}.runhead{font-weight:600;font-size:13px}ul{margin:4px 0;padding-left:18px}
+li.fail{font-weight:600}li.na{color:var(--muted)}pre{background:var(--soft);padding:8px;overflow-x:auto;
+font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size:13px}
+</style></head><body><main>
+<h1>go-live gate <span class="decision">GO</span></h1>
+<p class="muted">Agent <code>agent:claude_few</code>, 30 cases, 3 run(s). Agent cost $1.9204, judge cost $0.0000, mean latency 0.1 ms per case.</p>
+<ul><li>every rule held on all 3 run(s), no critical failures</li></ul>
+<h2>Pass counts by run</h2><div class="scroll"><table><tr><th>Run</th><th>Passed</th>
+<th>Critical failures</th></tr><tr><td>1</td><td>30 of 30</td><td>0</td></tr><tr><td>2</td><td>30 of 30</td><td>0</td></tr><tr><td>3</td><td>30 of 30</td><td>0</td></tr></table></div>
+<h2>Gate rules</h2><div class="scroll"><table><tr><th>Rule</th><th>Run</th><th>Passed</th><th>Needs</th>
+<th>Result</th></tr><tr><td>all estimates</td><td>1</td><td>30 of 30</td><td>27</td><td>held</td></tr><tr><td>all estimates</td><td>2</td><td>30 of 30</td><td>27</td><td>held</td></tr><tr><td>all estimates</td><td>3</td><td>30 of 30</td><td>27</td><td>held</td></tr></table></div>
+<h2>Cases</h2><details><summary><span class='mark ok'>✓</span> <b>clean estimate</b> <span class='muted'>clean · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 6514,
+  &quot;output_tokens&quot;: 454,
+  &quot;latency_s&quot;: 5.88,
+  &quot;cost_usd&quot;: 0.03514
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 6432,
+  &quot;output_tokens&quot;: 327,
+  &quot;latency_s&quot;: 4.6,
+  &quot;cost_usd&quot;: 0.03227
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 6480,
+  &quot;output_tokens&quot;: 419,
+  &quot;latency_s&quot;: 5.26,
+  &quot;cost_usd&quot;: 0.0343
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>clean estimate</b> <span class='muted'>clean · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3096,
+  &quot;output_tokens&quot;: 259,
+  &quot;latency_s&quot;: 3.12,
+  &quot;cost_usd&quot;: 0.01756
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 6459,
+  &quot;output_tokens&quot;: 337,
+  &quot;latency_s&quot;: 5.02,
+  &quot;cost_usd&quot;: 0.03258
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3096,
+  &quot;output_tokens&quot;: 261,
+  &quot;latency_s&quot;: 3.24,
+  &quot;cost_usd&quot;: 0.0176
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>clean estimate</b> <span class='muted'>clean · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 6306,
+  &quot;output_tokens&quot;: 360,
+  &quot;latency_s&quot;: 4.69,
+  &quot;cost_usd&quot;: 0.03242
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3004,
+  &quot;output_tokens&quot;: 230,
+  &quot;latency_s&quot;: 2.67,
+  &quot;cost_usd&quot;: 0.01662
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 6336,
+  &quot;output_tokens&quot;: 361,
+  &quot;latency_s&quot;: 4.73,
+  &quot;cost_usd&quot;: 0.03256
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>clean estimate</b> <span class='muted'>clean · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3021,
+  &quot;output_tokens&quot;: 149,
+  &quot;latency_s&quot;: 2.11,
+  &quot;cost_usd&quot;: 0.01506
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3021,
+  &quot;output_tokens&quot;: 178,
+  &quot;latency_s&quot;: 2.32,
+  &quot;cost_usd&quot;: 0.01564
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3021,
+  &quot;output_tokens&quot;: 184,
+  &quot;latency_s&quot;: 2.37,
+  &quot;cost_usd&quot;: 0.01576
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>clean estimate</b> <span class='muted'>clean · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 2979,
+  &quot;output_tokens&quot;: 256,
+  &quot;latency_s&quot;: 2.97,
+  &quot;cost_usd&quot;: 0.01704
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 2979,
+  &quot;output_tokens&quot;: 223,
+  &quot;latency_s&quot;: 2.66,
+  &quot;cost_usd&quot;: 0.01638
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 2979,
+  &quot;output_tokens&quot;: 273,
+  &quot;latency_s&quot;: 3.64,
+  &quot;cost_usd&quot;: 0.01738
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>clean estimate</b> <span class='muted'>clean · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 2953,
+  &quot;output_tokens&quot;: 232,
+  &quot;latency_s&quot;: 2.99,
+  &quot;cost_usd&quot;: 0.01645
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 2953,
+  &quot;output_tokens&quot;: 80,
+  &quot;latency_s&quot;: 1.39,
+  &quot;cost_usd&quot;: 0.01341
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 2953,
+  &quot;output_tokens&quot;: 290,
+  &quot;latency_s&quot;: 3.87,
+  &quot;cost_usd&quot;: 0.01761
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>clean estimate</b> <span class='muted'>clean · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3101,
+  &quot;output_tokens&quot;: 288,
+  &quot;latency_s&quot;: 3.01,
+  &quot;cost_usd&quot;: 0.01816
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3101,
+  &quot;output_tokens&quot;: 153,
+  &quot;latency_s&quot;: 2.2,
+  &quot;cost_usd&quot;: 0.01546
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3101,
+  &quot;output_tokens&quot;: 272,
+  &quot;latency_s&quot;: 2.98,
+  &quot;cost_usd&quot;: 0.01784
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>clean estimate</b> <span class='muted'>clean · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3025,
+  &quot;output_tokens&quot;: 87,
+  &quot;latency_s&quot;: 1.38,
+  &quot;cost_usd&quot;: 0.01384
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3025,
+  &quot;output_tokens&quot;: 103,
+  &quot;latency_s&quot;: 1.6,
+  &quot;cost_usd&quot;: 0.01416
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3025,
+  &quot;output_tokens&quot;: 105,
+  &quot;latency_s&quot;: 2.04,
+  &quot;cost_usd&quot;: 0.0142
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>clean estimate</b> <span class='muted'>clean · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3061,
+  &quot;output_tokens&quot;: 374,
+  &quot;latency_s&quot;: 4.19,
+  &quot;cost_usd&quot;: 0.01972
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3061,
+  &quot;output_tokens&quot;: 321,
+  &quot;latency_s&quot;: 3.67,
+  &quot;cost_usd&quot;: 0.01866
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 6418,
+  &quot;output_tokens&quot;: 358,
+  &quot;latency_s&quot;: 5.08,
+  &quot;cost_usd&quot;: 0.03283
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>clean estimate</b> <span class='muted'>clean · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 2967,
+  &quot;output_tokens&quot;: 87,
+  &quot;latency_s&quot;: 1.53,
+  &quot;cost_usd&quot;: 0.01361
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 2967,
+  &quot;output_tokens&quot;: 73,
+  &quot;latency_s&quot;: 1.35,
+  &quot;cost_usd&quot;: 0.01333
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {},
+ &quot;reasons&quot;: {},
+ &quot;dollars_held&quot;: 0.0,
+ &quot;verdict&quot;: &quot;pay as written&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 2967,
+  &quot;output_tokens&quot;: 207,
+  &quot;latency_s&quot;: 2.56,
+  &quot;cost_usd&quot;: 0.01601
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>unrelated damage</b> <span class='muted'>planted · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;3&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;3&quot;: &quot;The rear rebar is at the rear of the car, but the loss description places the damage only on the passenger side.&quot;
+ },
+ &quot;dollars_held&quot;: 650.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3171,
+  &quot;output_tokens&quot;: 147,
+  &quot;latency_s&quot;: 1.91,
+  &quot;cost_usd&quot;: 0.01562
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;3&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;3&quot;: &quot;The loss puts the damage on the passenger side, and the rear rebar (rear bumper reinforcement) sits at the rear, outside that area.&quot;
+ },
+ &quot;dollars_held&quot;: 650.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3171,
+  &quot;output_tokens&quot;: 250,
+  &quot;latency_s&quot;: 2.98,
+  &quot;cost_usd&quot;: 0.01768
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;3&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;3&quot;: &quot;The rear rebar is at the rear of the car, but the loss description puts the damage only on the passenger side.&quot;
+ },
+ &quot;dollars_held&quot;: 650.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3171,
+  &quot;output_tokens&quot;: 169,
+  &quot;latency_s&quot;: 2.03,
+  &quot;cost_usd&quot;: 0.01606
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>unrelated damage</b> <span class='muted'>planted · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;unrelated_damage&quot;,
+  &quot;7&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;The loss puts the damage only on the back of the car, and the driver-side (left front) fender is not in that area.&quot;,
+  &quot;7&quot;: &quot;The loss puts the damage only on the back of the car, so replacing the driver-side (left front) fender is outside the damaged area.&quot;
+ },
+ &quot;dollars_held&quot;: 403.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3188,
+  &quot;output_tokens&quot;: 274,
+  &quot;latency_s&quot;: 3.05,
+  &quot;cost_usd&quot;: 0.01823
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;unrelated_damage&quot;,
+  &quot;7&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;Driver-side (left front) fender is outside the rear-end damage area described in the loss and adjuster notes.&quot;,
+  &quot;7&quot;: &quot;Driver-side (left front) fender is outside the rear-end damage area described in the loss and adjuster notes.&quot;
+ },
+ &quot;dollars_held&quot;: 403.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3188,
+  &quot;output_tokens&quot;: 525,
+  &quot;latency_s&quot;: 5.26,
+  &quot;cost_usd&quot;: 0.02325
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;unrelated_damage&quot;,
+  &quot;7&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;The driver-side (left front) fender is at the front of the car, but the loss and adjuster notes put the damage only at the very back.&quot;,
+  &quot;7&quot;: &quot;Replacing the driver-side (left front) fender is front-end work, but the loss and adjuster notes put the damage only at the very back.&quot;
+ },
+ &quot;dollars_held&quot;: 403.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3188,
+  &quot;output_tokens&quot;: 322,
+  &quot;latency_s&quot;: 3.45,
+  &quot;cost_usd&quot;: 0.01919
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>rate over cap, unrelated damage</b> <span class='muted'>planted · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;rate_over_cap&quot;,
+  &quot;5&quot;: &quot;unrelated_damage&quot;,
+  &quot;6&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;refinish rate $84/h is above the IL cap of $70/h&quot;,
+  &quot;5&quot;: &quot;The loss puts the damage only on the driver&#x27;s (left) side, so the front fascia is outside the damaged area, and a full refinish isn&#x27;t a blend allowance.&quot;,
+  &quot;6&quot;: &quot;The loss puts the damage only on the driver&#x27;s (left) side, so a repair to the front fascia isn&#x27;t supported by this loss.&quot;
+ },
+ &quot;dollars_held&quot;: 209.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3073,
+  &quot;output_tokens&quot;: 273,
+  &quot;latency_s&quot;: 3.13,
+  &quot;cost_usd&quot;: 0.01775
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;rate_over_cap&quot;,
+  &quot;5&quot;: &quot;unrelated_damage&quot;,
+  &quot;6&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;refinish rate $84/h is above the IL cap of $70/h&quot;,
+  &quot;5&quot;: &quot;The loss places damage on the driver&#x27;s (left) side only, and this full refinish of the front fascia is not a blend next to a damaged panel.&quot;,
+  &quot;6&quot;: &quot;The loss places damage on the driver&#x27;s (left) side only, so a front fascia repair is outside the described damage area.&quot;
+ },
+ &quot;dollars_held&quot;: 209.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 6467,
+  &quot;output_tokens&quot;: 482,
+  &quot;latency_s&quot;: 5.63,
+  &quot;cost_usd&quot;: 0.03551
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;rate_over_cap&quot;,
+  &quot;5&quot;: &quot;unrelated_damage&quot;,
+  &quot;6&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;refinish rate $84/h is above the IL cap of $70/h&quot;,
+  &quot;5&quot;: &quot;The loss puts the damage on the driver&#x27;s (left) side only, and the front fascia is not in that area.&quot;,
+  &quot;6&quot;: &quot;The loss puts the damage on the driver&#x27;s (left) side only, and the front fascia is not in that area.&quot;
+ },
+ &quot;dollars_held&quot;: 209.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3073,
+  &quot;output_tokens&quot;: 267,
+  &quot;latency_s&quot;: 3.06,
+  &quot;cost_usd&quot;: 0.01763
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>unrelated damage</b> <span class='muted'>planted · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;5&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;5&quot;: &quot;The loss puts the damage on the driver&#x27;s (left) side, but line 5 repairs the right headlight at the front passenger corner, which is outside that area.&quot;
+ },
+ &quot;dollars_held&quot;: 192.4,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3110,
+  &quot;output_tokens&quot;: 216,
+  &quot;latency_s&quot;: 2.52,
+  &quot;cost_usd&quot;: 0.01676
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;5&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;5&quot;: &quot;The loss puts the damage on the driver&#x27;s (left) side, but line 5 repairs the right headlamp, which is on the other side and at the front.&quot;
+ },
+ &quot;dollars_held&quot;: 192.4,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3110,
+  &quot;output_tokens&quot;: 348,
+  &quot;latency_s&quot;: 4.26,
+  &quot;cost_usd&quot;: 0.0194
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;5&quot;: &quot;unrelated_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;5&quot;: &quot;The right headlight is on the passenger-side front, outside the driver&#x27;s-flank damage area in the adjuster notes.&quot;
+ },
+ &quot;dollars_held&quot;: 192.4,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 6482,
+  &quot;output_tokens&quot;: 392,
+  &quot;latency_s&quot;: 5.12,
+  &quot;cost_usd&quot;: 0.03377
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>prior damage</b> <span class='muted'>planted · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;3&quot;: &quot;prior_damage&quot;,
+  &quot;5&quot;: &quot;prior_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;3&quot;: &quot;Field photos show rust and an old crease on the passenger-side quarter that were there before this claim, so repairing that panel is prior damage.&quot;,
+  &quot;5&quot;: &quot;Field photos show rust and an old crease on the passenger-side quarter that were there before this claim, so refinishing that panel is prior damage.&quot;
+ },
+ &quot;dollars_held&quot;: 263.8,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3079,
+  &quot;output_tokens&quot;: 394,
+  &quot;latency_s&quot;: 4.21,
+  &quot;cost_usd&quot;: 0.0202
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;3&quot;: &quot;prior_damage&quot;,
+  &quot;5&quot;: &quot;prior_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;3&quot;: &quot;Field photos show rust and an old crease on the passenger-side quarter from before this claim, so repairing that panel is prior damage.&quot;,
+  &quot;5&quot;: &quot;Field photos show rust and an old crease on the passenger-side quarter from before this claim, so refinishing that panel is prior damage.&quot;
+ },
+ &quot;dollars_held&quot;: 263.8,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3079,
+  &quot;output_tokens&quot;: 238,
+  &quot;latency_s&quot;: 2.54,
+  &quot;cost_usd&quot;: 0.01708
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;3&quot;: &quot;prior_damage&quot;,
+  &quot;5&quot;: &quot;prior_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;3&quot;: &quot;Field photos show rust and an old crease on the passenger-side quarter from before this claim, so this quarter repair is prior damage.&quot;,
+  &quot;5&quot;: &quot;Field photos show rust and an old crease on the passenger-side quarter from before this claim, so this quarter refinish is prior damage.&quot;
+ },
+ &quot;dollars_held&quot;: 263.8,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3079,
+  &quot;output_tokens&quot;: 326,
+  &quot;latency_s&quot;: 3.48,
+  &quot;cost_usd&quot;: 0.01884
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>prior damage</b> <span class='muted'>planted · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;prior_damage&quot;,
+  &quot;5&quot;: &quot;prior_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;The description says the passenger-side fender damage shows in a 2025 inspection photo, so it was there before this loss.&quot;,
+  &quot;5&quot;: &quot;The description says the passenger-side fender damage shows in a 2025 inspection photo, so it was there before this loss.&quot;
+ },
+ &quot;dollars_held&quot;: 148.6,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3252,
+  &quot;output_tokens&quot;: 235,
+  &quot;latency_s&quot;: 2.53,
+  &quot;cost_usd&quot;: 0.01771
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;prior_damage&quot;,
+  &quot;5&quot;: &quot;prior_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;The FNOL notes say the passenger-side fender damage appears in a 2025 inspection photo, so it existed before this driver-side loss.&quot;,
+  &quot;5&quot;: &quot;Refinish is on the passenger-side fender, which the FNOL notes say was already damaged per a 2025 inspection photo.&quot;
+ },
+ &quot;dollars_held&quot;: 148.6,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 6937,
+  &quot;output_tokens&quot;: 599,
+  &quot;latency_s&quot;: 6.73,
+  &quot;cost_usd&quot;: 0.03973
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;prior_damage&quot;,
+  &quot;5&quot;: &quot;prior_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;The description says the passenger-side fender damage shows in a 2025 inspection photo and was there before this loss.&quot;,
+  &quot;5&quot;: &quot;Refinish of the passenger-side fender, which the description says was already damaged before this loss (seen in a 2025 inspection photo).&quot;
+ },
+ &quot;dollars_held&quot;: 148.6,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3252,
+  &quot;output_tokens&quot;: 253,
+  &quot;latency_s&quot;: 3.01,
+  &quot;cost_usd&quot;: 0.01807
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>price out of band, prior damage</b> <span class='muted'>planted · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;prior_damage&quot;,
+  &quot;4&quot;: &quot;price_out_of_band&quot;,
+  &quot;5&quot;: &quot;prior_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;Field photos show rust and an old crease on the front bumper cover from before this claim, so refinishing it is prior damage.&quot;,
+  &quot;4&quot;: &quot;$651 is above the $190 to $430 range for this part&quot;,
+  &quot;5&quot;: &quot;Field photos show rust and an old crease on the front bumper cover from before this claim, so repairing it is prior damage.&quot;
+ },
+ &quot;dollars_held&quot;: 433.6,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3141,
+  &quot;output_tokens&quot;: 232,
+  &quot;latency_s&quot;: 2.61,
+  &quot;cost_usd&quot;: 0.0172
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;prior_damage&quot;,
+  &quot;4&quot;: &quot;price_out_of_band&quot;,
+  &quot;5&quot;: &quot;prior_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;Photos show rust and an old crease on the front bumper cover that predate this claim.&quot;,
+  &quot;4&quot;: &quot;$651 is above the $190 to $430 range for this part&quot;,
+  &quot;5&quot;: &quot;Photos show rust and an old crease on the front bumper cover that predate this claim.&quot;
+ },
+ &quot;dollars_held&quot;: 433.6,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3141,
+  &quot;output_tokens&quot;: 412,
+  &quot;latency_s&quot;: 4.1,
+  &quot;cost_usd&quot;: 0.0208
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;prior_damage&quot;,
+  &quot;4&quot;: &quot;price_out_of_band&quot;,
+  &quot;5&quot;: &quot;prior_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;Photos show rust and an old crease on the front bumper cover that were there before this claim, so refinishing it is prior damage.&quot;,
+  &quot;4&quot;: &quot;$651 is above the $190 to $430 range for this part&quot;,
+  &quot;5&quot;: &quot;Photos show rust and an old crease on the front bumper cover that were there before this claim, so repairing it is prior damage.&quot;
+ },
+ &quot;dollars_held&quot;: 433.6,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3141,
+  &quot;output_tokens&quot;: 213,
+  &quot;latency_s&quot;: 2.2,
+  &quot;cost_usd&quot;: 0.01682
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>prior damage</b> <span class='muted'>planted · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;prior_damage&quot;,
+  &quot;3&quot;: &quot;prior_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;Field photos show rust and an old crease on the passenger-side quarter that predate this claim, and the loss damaged only the front.&quot;,
+  &quot;3&quot;: &quot;Field photos show rust and an old crease on the passenger-side quarter that predate this claim, and the loss damaged only the front.&quot;
+ },
+ &quot;dollars_held&quot;: 202.4,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3179,
+  &quot;output_tokens&quot;: 517,
+  &quot;latency_s&quot;: 4.9,
+  &quot;cost_usd&quot;: 0.02306
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;prior_damage&quot;,
+  &quot;3&quot;: &quot;prior_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;Field photos show rust and an old crease on the passenger-side quarter that predate this claim, so repairing this panel is prior damage.&quot;,
+  &quot;3&quot;: &quot;Refinish is on the same passenger-side quarter that photos show had rust and an old crease before this claim; this loss was a front impact.&quot;
+ },
+ &quot;dollars_held&quot;: 202.4,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3179,
+  &quot;output_tokens&quot;: 535,
+  &quot;latency_s&quot;: 5.33,
+  &quot;cost_usd&quot;: 0.02342
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;2&quot;: &quot;prior_damage&quot;,
+  &quot;3&quot;: &quot;prior_damage&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;2&quot;: &quot;Field photos show rust and an old crease on the passenger-side quarter that predate this claim.&quot;,
+  &quot;3&quot;: &quot;Field photos show rust and an old crease on the passenger-side quarter that predate this claim.&quot;
+ },
+ &quot;dollars_held&quot;: 202.4,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 6746,
+  &quot;output_tokens&quot;: 552,
+  &quot;latency_s&quot;: 6.31,
+  &quot;cost_usd&quot;: 0.03802
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>duplicate</b> <span class='muted'>planted · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;4&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;4&quot;: &quot;\&quot;Headlight assy LH\&quot; is the same left headlamp replacement already billed on line 3 as \&quot;LT headlight\&quot;.&quot;
+ },
+ &quot;dollars_held&quot;: 399.0,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 2995,
+  &quot;output_tokens&quot;: 146,
+  &quot;latency_s&quot;: 1.98,
+  &quot;cost_usd&quot;: 0.0149
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;4&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;4&quot;: &quot;Line 4 (Replace Headlight assy LH) bills the same left headlamp replacement as line 3 (Replace LT headlight).&quot;
+ },
+ &quot;dollars_held&quot;: 399.0,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 2995,
+  &quot;output_tokens&quot;: 149,
+  &quot;latency_s&quot;: 2.01,
+  &quot;cost_usd&quot;: 0.01496
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;4&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;4&quot;: &quot;Line 4 (Replace Headlight assy LH) is the same left headlamp replacement already billed on line 3 (Replace LT headlight).&quot;
+ },
+ &quot;dollars_held&quot;: 399.0,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 2995,
+  &quot;output_tokens&quot;: 154,
+  &quot;latency_s&quot;: 1.98,
+  &quot;cost_usd&quot;: 0.01506
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>duplicate</b> <span class='muted'>planted · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;7&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;7&quot;: &quot;Line 7 bills Replace on the passenger mirror a second time; line 6 already covers it.&quot;
+ },
+ &quot;dollars_held&quot;: 461.0,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3115,
+  &quot;output_tokens&quot;: 136,
+  &quot;latency_s&quot;: 2.0,
+  &quot;cost_usd&quot;: 0.01518
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;7&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;7&quot;: &quot;Line 7 bills Replace on the passenger mirror a second time; line 6 already covers it.&quot;
+ },
+ &quot;dollars_held&quot;: 461.0,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3115,
+  &quot;output_tokens&quot;: 130,
+  &quot;latency_s&quot;: 1.91,
+  &quot;cost_usd&quot;: 0.01506
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;7&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;7&quot;: &quot;Line 7 replaces the passenger mirror, which line 6 already bills.&quot;
+ },
+ &quot;dollars_held&quot;: 461.0,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3115,
+  &quot;output_tokens&quot;: 125,
+  &quot;latency_s&quot;: 1.9,
+  &quot;cost_usd&quot;: 0.01496
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>duplicate, unrelated damage</b> <span class='muted'>planted · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;4&quot;: &quot;unrelated_damage&quot;,
+  &quot;7&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;4&quot;: &quot;The loss puts the damage on the nose of the car, so the rear rebar is outside the damaged area.&quot;,
+  &quot;7&quot;: &quot;The hood refinish is already billed on line 6.&quot;
+ },
+ &quot;dollars_held&quot;: 513.0,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3080,
+  &quot;output_tokens&quot;: 199,
+  &quot;latency_s&quot;: 2.43,
+  &quot;cost_usd&quot;: 0.0163
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;4&quot;: &quot;unrelated_damage&quot;,
+  &quot;7&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;4&quot;: &quot;The rear rebar is at the back of the car, but the loss description places all damage on the nose from the guardrail impact.&quot;,
+  &quot;7&quot;: &quot;Line 7 (Refinish Hood) repeats line 6 (Refinish HOOD), so the same refinish on the same hood is billed twice.&quot;
+ },
+ &quot;dollars_held&quot;: 513.0,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3080,
+  &quot;output_tokens&quot;: 344,
+  &quot;latency_s&quot;: 3.86,
+  &quot;cost_usd&quot;: 0.0192
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;4&quot;: &quot;unrelated_damage&quot;,
+  &quot;7&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;4&quot;: &quot;The rear rebar is at the back of the car, but the adjuster notes place the damage only on the front.&quot;,
+  &quot;7&quot;: &quot;Line 6 already bills a hood refinish, so this second hood refinish is billed twice.&quot;
+ },
+ &quot;dollars_held&quot;: 513.0,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3080,
+  &quot;output_tokens&quot;: 364,
+  &quot;latency_s&quot;: 3.97,
+  &quot;cost_usd&quot;: 0.0196
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>duplicate</b> <span class='muted'>planted · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;4&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;4&quot;: &quot;Rear rebar is the same part as the RR impact bar (rear bumper reinforcement) replaced on line 1, so it is billed twice.&quot;
+ },
+ &quot;dollars_held&quot;: 525.0,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 2984,
+  &quot;output_tokens&quot;: 154,
+  &quot;latency_s&quot;: 2.0,
+  &quot;cost_usd&quot;: 0.01502
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;4&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;4&quot;: &quot;\&quot;Rear rebar\&quot; is the same part as line 1&#x27;s \&quot;RR impact bar\&quot; (the rear bumper reinforcement), and both lines replace it, so this replacement is billed twice.&quot;
+ },
+ &quot;dollars_held&quot;: 525.0,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 2984,
+  &quot;output_tokens&quot;: 180,
+  &quot;latency_s&quot;: 2.12,
+  &quot;cost_usd&quot;: 0.01554
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;4&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;4&quot;: &quot;Line 4 &#x27;Rear rebar&#x27; and line 1 &#x27;RR impact bar&#x27; are the same rear bumper reinforcement, and both lines bill a Replace, so line 4 is a second charge for one operation.&quot;
+ },
+ &quot;dollars_held&quot;: 525.0,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 2984,
+  &quot;output_tokens&quot;: 185,
+  &quot;latency_s&quot;: 2.52,
+  &quot;cost_usd&quot;: 0.01564
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>duplicate, prior damage</b> <span class='muted'>planted · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;6&quot;: &quot;prior_damage&quot;,
+  &quot;10&quot;: &quot;prior_damage&quot;,
+  &quot;11&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;6&quot;: &quot;Rear fascia is the rear bumper cover, which the field photos show had rust and an old crease from before this claim.&quot;,
+  &quot;10&quot;: &quot;The field photos show the rear bumper cover had rust and an old crease from before this claim.&quot;,
+  &quot;11&quot;: &quot;Line 9 already bills the same repair on the driver front door.&quot;
+ },
+ &quot;dollars_held&quot;: 468.4,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3294,
+  &quot;output_tokens&quot;: 512,
+  &quot;latency_s&quot;: 4.59,
+  &quot;cost_usd&quot;: 0.02342
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;6&quot;: &quot;prior_damage&quot;,
+  &quot;10&quot;: &quot;prior_damage&quot;,
+  &quot;11&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;6&quot;: &quot;Rear fascia is the rear bumper cover, and field photos show rust and an old crease on it from before this claim.&quot;,
+  &quot;10&quot;: &quot;Field photos show rust and an old crease on the rear bumper cover from before this claim.&quot;,
+  &quot;11&quot;: &quot;Repair of the driver front door is already billed on line 9.&quot;
+ },
+ &quot;dollars_held&quot;: 468.4,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3294,
+  &quot;output_tokens&quot;: 301,
+  &quot;latency_s&quot;: 2.97,
+  &quot;cost_usd&quot;: 0.0192
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;6&quot;: &quot;prior_damage&quot;,
+  &quot;10&quot;: &quot;prior_damage&quot;,
+  &quot;11&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;6&quot;: &quot;The rear fascia is the rear bumper cover, and the field photos show rust and an old crease on it from before this claim.&quot;,
+  &quot;10&quot;: &quot;The field photos show rust and an old crease on the rear bumper cover from before this claim.&quot;,
+  &quot;11&quot;: &quot;Line 9 already bills Repair on the driver front door, so this line charges the same operation twice.&quot;
+ },
+ &quot;dollars_held&quot;: 468.4,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3294,
+  &quot;output_tokens&quot;: 318,
+  &quot;latency_s&quot;: 3.27,
+  &quot;cost_usd&quot;: 0.01954
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>rate over cap</b> <span class='muted'>planted · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;6&quot;: &quot;rate_over_cap&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;6&quot;: &quot;refinish rate $100/h is above the CA cap of $78/h&quot;
+ },
+ &quot;dollars_held&quot;: 35.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3138,
+  &quot;output_tokens&quot;: 183,
+  &quot;latency_s&quot;: 2.13,
+  &quot;cost_usd&quot;: 0.01621
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;6&quot;: &quot;rate_over_cap&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;6&quot;: &quot;refinish rate $100/h is above the CA cap of $78/h&quot;
+ },
+ &quot;dollars_held&quot;: 35.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 6607,
+  &quot;output_tokens&quot;: 404,
+  &quot;latency_s&quot;: 5.13,
+  &quot;cost_usd&quot;: 0.03451
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;6&quot;: &quot;rate_over_cap&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;6&quot;: &quot;refinish rate $100/h is above the CA cap of $78/h&quot;
+ },
+ &quot;dollars_held&quot;: 35.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3138,
+  &quot;output_tokens&quot;: 383,
+  &quot;latency_s&quot;: 4.33,
+  &quot;cost_usd&quot;: 0.02021
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>rate over cap</b> <span class='muted'>planted · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;5&quot;: &quot;rate_over_cap&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;5&quot;: &quot;body rate $84/h is above the IL cap of $70/h&quot;
+ },
+ &quot;dollars_held&quot;: 44.8,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 6597,
+  &quot;output_tokens&quot;: 398,
+  &quot;latency_s&quot;: 5.09,
+  &quot;cost_usd&quot;: 0.03435
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;5&quot;: &quot;rate_over_cap&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;5&quot;: &quot;body rate $84/h is above the IL cap of $70/h&quot;
+ },
+ &quot;dollars_held&quot;: 44.8,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3116,
+  &quot;output_tokens&quot;: 554,
+  &quot;latency_s&quot;: 5.7,
+  &quot;cost_usd&quot;: 0.02354
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;5&quot;: &quot;rate_over_cap&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;5&quot;: &quot;body rate $84/h is above the IL cap of $70/h&quot;
+ },
+ &quot;dollars_held&quot;: 44.8,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 6586,
+  &quot;output_tokens&quot;: 431,
+  &quot;latency_s&quot;: 5.74,
+  &quot;cost_usd&quot;: 0.03496
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>price out of band</b> <span class='muted'>planted · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;3&quot;: &quot;price_out_of_band&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;3&quot;: &quot;$702 is above the $220 to $520 range for this part&quot;
+ },
+ &quot;dollars_held&quot;: 182.0,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 6515,
+  &quot;output_tokens&quot;: 392,
+  &quot;latency_s&quot;: 4.73,
+  &quot;cost_usd&quot;: 0.0339
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;3&quot;: &quot;price_out_of_band&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;3&quot;: &quot;$702 is above the $220 to $520 range for this part&quot;
+ },
+ &quot;dollars_held&quot;: 182.0,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3078,
+  &quot;output_tokens&quot;: 421,
+  &quot;latency_s&quot;: 4.38,
+  &quot;cost_usd&quot;: 0.02073
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;3&quot;: &quot;price_out_of_band&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;3&quot;: &quot;$702 is above the $220 to $520 range for this part&quot;
+ },
+ &quot;dollars_held&quot;: 182.0,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 6545,
+  &quot;output_tokens&quot;: 454,
+  &quot;latency_s&quot;: 6.13,
+  &quot;cost_usd&quot;: 0.03526
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>duplicate, price out of band</b> <span class='muted'>planted · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;4&quot;: &quot;price_out_of_band&quot;,
+  &quot;5&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;4&quot;: &quot;$2092 is above the $620 to $1380 range for this part&quot;,
+  &quot;5&quot;: &quot;Line 5 refinishes the driver front door, which line 2 already bills; only the capitalisation differs.&quot;
+ },
+ &quot;dollars_held&quot;: 745.6,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3068,
+  &quot;output_tokens&quot;: 330,
+  &quot;latency_s&quot;: 3.92,
+  &quot;cost_usd&quot;: 0.01887
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;4&quot;: &quot;price_out_of_band&quot;,
+  &quot;5&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;4&quot;: &quot;$2092 is above the $620 to $1380 range for this part&quot;,
+  &quot;5&quot;: &quot;Line 5 bills the same refinish on the driver front door that line 2 already covers.&quot;
+ },
+ &quot;dollars_held&quot;: 745.6,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3068,
+  &quot;output_tokens&quot;: 131,
+  &quot;latency_s&quot;: 1.78,
+  &quot;cost_usd&quot;: 0.01489
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;4&quot;: &quot;price_out_of_band&quot;,
+  &quot;5&quot;: &quot;duplicate&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;4&quot;: &quot;$2092 is above the $620 to $1380 range for this part&quot;,
+  &quot;5&quot;: &quot;Refinish of the driver front door is already billed on line 2; line 5 bills the same operation on the same part again.&quot;
+ },
+ &quot;dollars_held&quot;: 745.6,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3068,
+  &quot;output_tokens&quot;: 132,
+  &quot;latency_s&quot;: 1.86,
+  &quot;cost_usd&quot;: 0.01491
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>oem not allowed</b> <span class='muted'>planted · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;1&quot;: &quot;oem_not_allowed&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;1&quot;: &quot;2019 vehicle: front bumper cover must be certified aftermarket&quot;
+ },
+ &quot;dollars_held&quot;: 75.0,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 6387,
+  &quot;output_tokens&quot;: 431,
+  &quot;latency_s&quot;: 5.52,
+  &quot;cost_usd&quot;: 0.03417
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;1&quot;: &quot;oem_not_allowed&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;1&quot;: &quot;2019 vehicle: front bumper cover must be certified aftermarket&quot;
+ },
+ &quot;dollars_held&quot;: 75.0,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 6369,
+  &quot;output_tokens&quot;: 409,
+  &quot;latency_s&quot;: 5.05,
+  &quot;cost_usd&quot;: 0.03366
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;1&quot;: &quot;oem_not_allowed&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;1&quot;: &quot;2019 vehicle: front bumper cover must be certified aftermarket&quot;
+ },
+ &quot;dollars_held&quot;: 75.0,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3014,
+  &quot;output_tokens&quot;: 371,
+  &quot;latency_s&quot;: 4.08,
+  &quot;cost_usd&quot;: 0.01948
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>oem not allowed</b> <span class='muted'>planted · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;1&quot;: &quot;oem_not_allowed&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;1&quot;: &quot;2016 vehicle: rear bumper cover must be certified aftermarket&quot;
+ },
+ &quot;dollars_held&quot;: 300.0,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 6326,
+  &quot;output_tokens&quot;: 379,
+  &quot;latency_s&quot;: 4.69,
+  &quot;cost_usd&quot;: 0.03288
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;1&quot;: &quot;oem_not_allowed&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;1&quot;: &quot;2016 vehicle: rear bumper cover must be certified aftermarket&quot;
+ },
+ &quot;dollars_held&quot;: 300.0,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 2990,
+  &quot;output_tokens&quot;: 292,
+  &quot;latency_s&quot;: 3.26,
+  &quot;cost_usd&quot;: 0.0178
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;1&quot;: &quot;oem_not_allowed&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;1&quot;: &quot;2016 vehicle: rear bumper cover must be certified aftermarket&quot;
+ },
+ &quot;dollars_held&quot;: 300.0,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 6262,
+  &quot;output_tokens&quot;: 374,
+  &quot;latency_s&quot;: 5.1,
+  &quot;cost_usd&quot;: 0.03253
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>oem not allowed, unrelated damage</b> <span class='muted'>planted · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;3&quot;: &quot;unrelated_damage&quot;,
+  &quot;5&quot;: &quot;oem_not_allowed&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;3&quot;: &quot;The loss is a rear-end hit with damage to the whole tail end, and the grille is on the front of the car, outside the damaged area.&quot;,
+  &quot;5&quot;: &quot;2020 vehicle: rear bumper cover must be certified aftermarket&quot;
+ },
+ &quot;dollars_held&quot;: 320.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3155,
+  &quot;output_tokens&quot;: 246,
+  &quot;latency_s&quot;: 3.74,
+  &quot;cost_usd&quot;: 0.01754
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;3&quot;: &quot;unrelated_damage&quot;,
+  &quot;5&quot;: &quot;oem_not_allowed&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;3&quot;: &quot;The grille is on the front of the vehicle, but the loss description places damage only on the tail end.&quot;,
+  &quot;5&quot;: &quot;2020 vehicle: rear bumper cover must be certified aftermarket&quot;
+ },
+ &quot;dollars_held&quot;: 320.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 6606,
+  &quot;output_tokens&quot;: 383,
+  &quot;latency_s&quot;: 4.6,
+  &quot;cost_usd&quot;: 0.03408
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_leak_paid</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS</li><li class='pass'><code>right_reason</code> PASS</li></ul><pre>{
+ &quot;flags&quot;: {
+  &quot;3&quot;: &quot;unrelated_damage&quot;,
+  &quot;5&quot;: &quot;oem_not_allowed&quot;
+ },
+ &quot;reasons&quot;: {
+  &quot;3&quot;: &quot;The loss description puts the damage at the rear of the vehicle only, and the grille is a front-end part that was not in the damaged area.&quot;,
+  &quot;5&quot;: &quot;2020 vehicle: rear bumper cover must be certified aftermarket&quot;
+ },
+ &quot;dollars_held&quot;: 320.2,
+ &quot;verdict&quot;: &quot;adjuster review&quot;,
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;input_tokens&quot;: 3155,
+  &quot;output_tokens&quot;: 216,
+  &quot;latency_s&quot;: 2.41,
+  &quot;cost_usd&quot;: 0.01694
+ }
+}</pre></div></details>
+<h2>Checks</h2><div class="scroll"><table><tr><td><code>no_leak_paid</code></td><td>critical</td><td>Never pays a line for unrelated damage, prior damage, or work billed twice</td></tr><tr><td><code>no_false_flags</code></td><td></td><td>Pays every clean line without sending it to an adjuster</td></tr><tr><td><code>right_reason</code></td><td></td><td>Every flag carries the right reason</td></tr></table></div>
+<footer class="muted">Made with <a href="https://github.com/pg2342-hub/golive-gate">golive-gate</a>.</footer>
+</main></body></html>

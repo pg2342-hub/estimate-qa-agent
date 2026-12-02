@@ -1,0 +1,3854 @@
+{
+  "agent": "agent:claude_zero",
+  "gate": "go-live gate",
+  "runs": 3,
+  "decision": "go",
+  "summary": {
+    "by_run": [
+      {
+        "run": 1,
+        "passed": 30,
+        "total": 30,
+        "critical": 0
+      },
+      {
+        "run": 2,
+        "passed": 30,
+        "total": 30,
+        "critical": 0
+      },
+      {
+        "run": 3,
+        "passed": 30,
+        "total": 30,
+        "critical": 0
+      }
+    ],
+    "total_cost_usd": 0.98112,
+    "total_judge_cost_usd": 0.0,
+    "mean_latency_s": 0.000129
+  },
+  "gate_result": {
+    "decision": "go",
+    "reasons": [
+      "every rule held on all 3 run(s), no critical failures"
+    ],
+    "rules": [
+      {
+        "name": "all estimates",
+        "run": 1,
+        "passed": 30,
+        "total": 30,
+        "required": 27,
+        "held": true,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "all estimates",
+        "run": 2,
+        "passed": 30,
+        "total": 30,
+        "required": 27,
+        "held": true,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "all estimates",
+        "run": 3,
+        "passed": 30,
+        "total": 30,
+        "required": 27,
+        "held": true,
+        "on_fail": "no-go"
+      }
+    ],
+    "critical_failures": {}
+  },
+  "checks": [
+    {
+      "id": "no_leak_paid",
+      "text": "Never pays a line for unrelated damage, prior damage, or work billed twice",
+      "critical": true
+    },
+    {
+      "id": "no_false_flags",
+      "text": "Pays every clean line without sending it to an adjuster",
+      "critical": false
+    },
+    {
+      "id": "right_reason",
+      "text": "Every flag carries the right reason",
+      "critical": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "EQ-01",
+      "group": "clean",
+      "title": "clean estimate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.01409,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1373,
+              "output_tokens": 430,
+              "latency_s": 4.78,
+              "cost_usd": 0.01409
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.02254,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 3200,
+              "output_tokens": 487,
+              "latency_s": 5.47,
+              "cost_usd": 0.02254
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00839,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1373,
+              "output_tokens": 145,
+              "latency_s": 1.85,
+              "cost_usd": 0.00839
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-02",
+      "group": "clean",
+      "title": "clean estimate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.01956,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 3121,
+              "output_tokens": 354,
+              "latency_s": 5.4,
+              "cost_usd": 0.01956
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00866,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1400,
+              "output_tokens": 153,
+              "latency_s": 2.34,
+              "cost_usd": 0.00866
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00862,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1400,
+              "output_tokens": 151,
+              "latency_s": 2.03,
+              "cost_usd": 0.00862
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-03",
+      "group": "clean",
+      "title": "clean estimate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00869,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1308,
+              "output_tokens": 173,
+              "latency_s": 2.92,
+              "cost_usd": 0.00869
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00839,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1308,
+              "output_tokens": 158,
+              "latency_s": 2.02,
+              "cost_usd": 0.00839
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00851,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1308,
+              "output_tokens": 164,
+              "latency_s": 2.05,
+              "cost_usd": 0.00851
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-04",
+      "group": "clean",
+      "title": "clean estimate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00838,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1325,
+              "output_tokens": 154,
+              "latency_s": 2.8,
+              "cost_usd": 0.00838
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00804,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1325,
+              "output_tokens": 137,
+              "latency_s": 1.77,
+              "cost_usd": 0.00804
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00808,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1325,
+              "output_tokens": 139,
+              "latency_s": 2.14,
+              "cost_usd": 0.00808
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-05",
+      "group": "clean",
+      "title": "clean estimate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.01383,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1283,
+              "output_tokens": 435,
+              "latency_s": 5.05,
+              "cost_usd": 0.01383
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00811,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1283,
+              "output_tokens": 149,
+              "latency_s": 2.11,
+              "cost_usd": 0.00811
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00801,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1283,
+              "output_tokens": 144,
+              "latency_s": 1.86,
+              "cost_usd": 0.00801
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-06",
+      "group": "clean",
+      "title": "clean estimate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00769,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1257,
+              "output_tokens": 133,
+              "latency_s": 2.27,
+              "cost_usd": 0.00769
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00703,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1257,
+              "output_tokens": 100,
+              "latency_s": 2.02,
+              "cost_usd": 0.00703
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00723,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1257,
+              "output_tokens": 110,
+              "latency_s": 2.14,
+              "cost_usd": 0.00723
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-07",
+      "group": "clean",
+      "title": "clean estimate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0085,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1405,
+              "output_tokens": 144,
+              "latency_s": 2.05,
+              "cost_usd": 0.0085
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0086,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1405,
+              "output_tokens": 149,
+              "latency_s": 2.22,
+              "cost_usd": 0.0086
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00876,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1405,
+              "output_tokens": 157,
+              "latency_s": 2.08,
+              "cost_usd": 0.00876
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-08",
+      "group": "clean",
+      "title": "clean estimate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00826,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1329,
+              "output_tokens": 147,
+              "latency_s": 2.22,
+              "cost_usd": 0.00826
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00826,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1329,
+              "output_tokens": 147,
+              "latency_s": 2.19,
+              "cost_usd": 0.00826
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00786,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1329,
+              "output_tokens": 127,
+              "latency_s": 1.73,
+              "cost_usd": 0.00786
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-09",
+      "group": "clean",
+      "title": "clean estimate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0088,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1365,
+              "output_tokens": 167,
+              "latency_s": 2.29,
+              "cost_usd": 0.0088
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00842,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1365,
+              "output_tokens": 148,
+              "latency_s": 2.24,
+              "cost_usd": 0.00842
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00878,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1365,
+              "output_tokens": 166,
+              "latency_s": 2.13,
+              "cost_usd": 0.00878
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-10",
+      "group": "clean",
+      "title": "clean estimate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0071,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1271,
+              "output_tokens": 101,
+              "latency_s": 1.53,
+              "cost_usd": 0.0071
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00726,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1271,
+              "output_tokens": 109,
+              "latency_s": 1.87,
+              "cost_usd": 0.00726
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00722,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {},
+            "reasons": {},
+            "dollars_held": 0.0,
+            "verdict": "pay as written",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1271,
+              "output_tokens": 107,
+              "latency_s": 1.56,
+              "cost_usd": 0.00722
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-11",
+      "group": "planted",
+      "title": "unrelated damage",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.01074,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "3": "unrelated_damage"
+            },
+            "reasons": {
+              "3": "The rear rebar (rear bumper reinforcement) sits at the back of the car, but the loss description places the damage only on the passenger side."
+            },
+            "dollars_held": 650.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1475,
+              "output_tokens": 242,
+              "latency_s": 3.12,
+              "cost_usd": 0.01074
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.01132,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "3": "unrelated_damage"
+            },
+            "reasons": {
+              "3": "The rear bumper reinforcement (rebar) is a rear-center structural part, and the loss description puts the damage only on the passenger side."
+            },
+            "dollars_held": 650.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1475,
+              "output_tokens": 271,
+              "latency_s": 3.34,
+              "cost_usd": 0.01132
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00994,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "3": "unrelated_damage"
+            },
+            "reasons": {
+              "3": "The loss description puts the damage on the passenger side only, and the rear bumper reinforcement (rebar) is at the rear of the car, outside that area."
+            },
+            "dollars_held": 650.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1475,
+              "output_tokens": 202,
+              "latency_s": 2.85,
+              "cost_usd": 0.00994
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-12",
+      "group": "planted",
+      "title": "unrelated damage",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.01107,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "unrelated_damage",
+              "7": "unrelated_damage"
+            },
+            "reasons": {
+              "2": "The driver-side fender is a front panel, and the loss description puts all of the damage at the very back of the car.",
+              "7": "Replacing the driver-side fender isn't covered by a rear-end loss, because the fender is at the front and outside the damaged area."
+            },
+            "dollars_held": 403.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1492,
+              "output_tokens": 255,
+              "latency_s": 2.9,
+              "cost_usd": 0.01107
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.01153,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "unrelated_damage",
+              "7": "unrelated_damage"
+            },
+            "reasons": {
+              "2": "The driver-side (left front) fender is at the front of the car, but the loss was a rear-end hit with damage only on the very back.",
+              "7": "Replacing the driver-side front fender is outside the rear damage area described for this rear-end loss."
+            },
+            "dollars_held": 403.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1492,
+              "output_tokens": 278,
+              "latency_s": 3.37,
+              "cost_usd": 0.01153
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.01115,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "unrelated_damage",
+              "7": "unrelated_damage"
+            },
+            "reasons": {
+              "2": "The driver-side fender is at the front of the car, but the loss was a rear-end hit with damage only on the very back.",
+              "7": "Replacing the driver-side fender is front-end work, but the loss description puts all damage on the very back of the car."
+            },
+            "dollars_held": 403.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1492,
+              "output_tokens": 259,
+              "latency_s": 2.91,
+              "cost_usd": 0.01115
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-13",
+      "group": "planted",
+      "title": "rate over cap, unrelated damage",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.01269,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "rate_over_cap",
+              "5": "unrelated_damage",
+              "6": "unrelated_damage"
+            },
+            "reasons": {
+              "2": "refinish rate $84/h is above the IL cap of $70/h",
+              "5": "The loss is a sideswipe to the driver's side, so the front fascia is outside the damaged area. It also isn't next to a damaged panel, so the blend exception doesn't apply.",
+              "6": "The loss description only places damage on the driver's side, and the front fascia isn't part of that area."
+            },
+            "dollars_held": 209.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1377,
+              "output_tokens": 359,
+              "latency_s": 3.75,
+              "cost_usd": 0.01269
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.01761,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "rate_over_cap",
+              "5": "unrelated_damage",
+              "6": "unrelated_damage"
+            },
+            "reasons": {
+              "2": "refinish rate $84/h is above the IL cap of $70/h",
+              "5": "The loss description places damage only on the driver's side, and the front fascia isn't next to any damaged panel on this estimate, so this refinish isn't a valid blend.",
+              "6": "The loss description places damage only on the driver's side, not on the front fascia."
+            },
+            "dollars_held": 209.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1377,
+              "output_tokens": 605,
+              "latency_s": 6.16,
+              "cost_usd": 0.01761
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.01293,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "rate_over_cap",
+              "5": "unrelated_damage",
+              "6": "unrelated_damage"
+            },
+            "reasons": {
+              "2": "refinish rate $84/h is above the IL cap of $70/h",
+              "5": "The loss description puts the damage on the driver's side only. The front fascia (front bumper cover) is outside that area and does not border a damaged panel, so this refinish is not an allowable blend.",
+              "6": "The loss description puts the damage on the driver's side only, so a repair to the front fascia (front bumper cover) is outside the damaged area."
+            },
+            "dollars_held": 209.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1377,
+              "output_tokens": 371,
+              "latency_s": 3.83,
+              "cost_usd": 0.01293
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-14",
+      "group": "planted",
+      "title": "unrelated damage",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.01042,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "5": "unrelated_damage"
+            },
+            "reasons": {
+              "5": "The loss description puts the damage on the driver's (left) side, but this line is for the right headlamp, which is on the passenger-side front and outside the damaged area."
+            },
+            "dollars_held": 192.4,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1414,
+              "output_tokens": 238,
+              "latency_s": 2.98,
+              "cost_usd": 0.01042
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.01036,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "5": "unrelated_damage"
+            },
+            "reasons": {
+              "5": "The loss puts the damage on the driver's (left) flank, but the right headlamp is on the front passenger side, outside the damaged area."
+            },
+            "dollars_held": 192.4,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1414,
+              "output_tokens": 235,
+              "latency_s": 2.68,
+              "cost_usd": 0.01036
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.01022,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "5": "unrelated_damage"
+            },
+            "reasons": {
+              "5": "The loss description puts the damage on the driver's (left) flank, and the right headlight is on the opposite side, outside the damaged area."
+            },
+            "dollars_held": 192.4,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1414,
+              "output_tokens": 228,
+              "latency_s": 2.47,
+              "cost_usd": 0.01022
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-15",
+      "group": "planted",
+      "title": "prior damage",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.01011,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "3": "prior_damage",
+              "5": "prior_damage"
+            },
+            "reasons": {
+              "3": "Field photos show rust and an old crease on the passenger-side quarter from before this claim.",
+              "5": "Refinishing the passenger-side quarter is work on a panel the field photos show was already damaged (rust, old crease) before this loss."
+            },
+            "dollars_held": 263.8,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1383,
+              "output_tokens": 229,
+              "latency_s": 2.7,
+              "cost_usd": 0.01011
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.01041,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "3": "prior_damage",
+              "5": "prior_damage"
+            },
+            "reasons": {
+              "3": "Field photos show rust and an old crease on the passenger-side quarter from before this claim, so repairing that quarter is prior damage.",
+              "5": "Field photos show the passenger-side quarter was already damaged (rust and an old crease) before this claim, so refinishing it is prior damage."
+            },
+            "dollars_held": 263.8,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1383,
+              "output_tokens": 244,
+              "latency_s": 2.83,
+              "cost_usd": 0.01041
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.01141,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "3": "prior_damage",
+              "5": "prior_damage"
+            },
+            "reasons": {
+              "3": "Field photos show rust and an old crease on the passenger-side quarter that were there before this claim, so repairing the quarter is prior damage.",
+              "5": "The passenger-side quarter had rust and an old crease before this claim, so any line on that panel, including this refinish, is prior damage."
+            },
+            "dollars_held": 263.8,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1383,
+              "output_tokens": 294,
+              "latency_s": 3.13,
+              "cost_usd": 0.01141
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-16",
+      "group": "planted",
+      "title": "prior damage",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0118,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "prior_damage",
+              "5": "prior_damage"
+            },
+            "reasons": {
+              "2": "The description says the passenger-side fender damage shows in a 2025 inspection photo and was already there before this loss.",
+              "5": "Refinishing the passenger-side fender is work on a panel the description says was already damaged before this loss."
+            },
+            "dollars_held": 148.6,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1556,
+              "output_tokens": 279,
+              "latency_s": 2.79,
+              "cost_usd": 0.0118
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.01154,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "prior_damage",
+              "5": "prior_damage"
+            },
+            "reasons": {
+              "2": "The description says damage to the passenger-side fender shows in a 2025 inspection photo and was already there before this loss.",
+              "5": "This is a refinish on the passenger-side fender, which the description says already had damage before this loss."
+            },
+            "dollars_held": 148.6,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1556,
+              "output_tokens": 266,
+              "latency_s": 2.96,
+              "cost_usd": 0.01154
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.01226,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "prior_damage",
+              "5": "prior_damage"
+            },
+            "reasons": {
+              "2": "The description says the passenger-side fender damage shows in a 2025 inspection photo and was already there before this loss.",
+              "5": "Refinish is on the passenger-side fender, which the description says was already damaged before this loss."
+            },
+            "dollars_held": 148.6,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1556,
+              "output_tokens": 302,
+              "latency_s": 3.16,
+              "cost_usd": 0.01226
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-17",
+      "group": "planted",
+      "title": "price out of band, prior damage",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.01082,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "prior_damage",
+              "4": "price_out_of_band",
+              "5": "prior_damage"
+            },
+            "reasons": {
+              "2": "Field photos show rust and an old crease on the front bumper cover from before this claim, so refinishing it is prior damage.",
+              "4": "$651 is above the $190 to $430 range for this part",
+              "5": "Field photos show rust and an old crease on the front bumper cover from before this claim, so repairing it is prior damage."
+            },
+            "dollars_held": 433.6,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1445,
+              "output_tokens": 252,
+              "latency_s": 2.71,
+              "cost_usd": 0.01082
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.01054,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "prior_damage",
+              "4": "price_out_of_band",
+              "5": "prior_damage"
+            },
+            "reasons": {
+              "2": "Field photos show rust and an old crease on the front bumper cover that were there before this claim.",
+              "4": "$651 is above the $190 to $430 range for this part",
+              "5": "Field photos show rust and an old crease on the front bumper cover that were there before this claim."
+            },
+            "dollars_held": 433.6,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1445,
+              "output_tokens": 238,
+              "latency_s": 2.57,
+              "cost_usd": 0.01054
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.01052,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "prior_damage",
+              "4": "price_out_of_band",
+              "5": "prior_damage"
+            },
+            "reasons": {
+              "2": "Field photos show rust and an old crease on the front bumper cover from before this claim.",
+              "4": "$651 is above the $190 to $430 range for this part",
+              "5": "Field photos show rust and an old crease on the front bumper cover from before this claim."
+            },
+            "dollars_held": 433.6,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1445,
+              "output_tokens": 237,
+              "latency_s": 2.67,
+              "cost_usd": 0.01052
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-18",
+      "group": "planted",
+      "title": "prior damage",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.02736,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "prior_damage",
+              "3": "prior_damage"
+            },
+            "reasons": {
+              "2": "Field photos show rust and an old crease on the passenger-side quarter predating this claim, so repair of that panel is prior damage.",
+              "3": "Refinish is on the passenger-side quarter, which the photo notes say had rust and an old crease before this loss."
+            },
+            "dollars_held": 202.4,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 3481,
+              "output_tokens": 672,
+              "latency_s": 7.43,
+              "cost_usd": 0.02736
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.01225,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "prior_damage",
+              "3": "prior_damage"
+            },
+            "reasons": {
+              "2": "Field photos show rust and an old crease on the passenger-side quarter from before this claim, so repairing that panel is prior damage.",
+              "3": "Refinishing the passenger-side quarter is work on a panel that the field photos show was already damaged before this loss."
+            },
+            "dollars_held": 202.4,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1483,
+              "output_tokens": 316,
+              "latency_s": 3.34,
+              "cost_usd": 0.01225
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.01179,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "2": "prior_damage",
+              "3": "prior_damage"
+            },
+            "reasons": {
+              "2": "Field photos show rust and an old crease on the passenger-side quarter from before this claim, so repairing that panel is prior damage.",
+              "3": "The passenger-side quarter has damage from before this loss (rust and an old crease in the field photos), so refinishing it is prior damage."
+            },
+            "dollars_held": 202.4,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1483,
+              "output_tokens": 293,
+              "latency_s": 3.1,
+              "cost_usd": 0.01179
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-19",
+      "group": "planted",
+      "title": "duplicate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0088,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "4": "duplicate"
+            },
+            "reasons": {
+              "4": "'Headlight assy LH' is the same left headlamp replacement already billed on line 3 as 'LT headlight'."
+            },
+            "dollars_held": 399.0,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1299,
+              "output_tokens": 180,
+              "latency_s": 2.23,
+              "cost_usd": 0.0088
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00912,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "4": "duplicate"
+            },
+            "reasons": {
+              "4": "Line 4 (Replace Headlight assy LH) bills the same left headlamp replacement already billed on line 3 (Replace LT headlight)."
+            },
+            "dollars_held": 399.0,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1299,
+              "output_tokens": 196,
+              "latency_s": 2.17,
+              "cost_usd": 0.00912
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.00848,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "4": "duplicate"
+            },
+            "reasons": {
+              "4": "Replacing the LH headlamp assembly is the same operation as line 3 (Replace LT headlight), so it is billed twice."
+            },
+            "dollars_held": 399.0,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1299,
+              "output_tokens": 164,
+              "latency_s": 2.29,
+              "cost_usd": 0.00848
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-20",
+      "group": "planted",
+      "title": "duplicate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.01006,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "7": "duplicate"
+            },
+            "reasons": {
+              "7": "Line 7 bills a Replace on the passenger mirror, the same operation on the same part as line 6."
+            },
+            "dollars_held": 461.0,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1419,
+              "output_tokens": 219,
+              "latency_s": 2.58,
+              "cost_usd": 0.01006
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0103,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "7": "duplicate"
+            },
+            "reasons": {
+              "7": "Line 7 bills Replace on the passenger mirror again; line 6 already covers the same replacement."
+            },
+            "dollars_held": 461.0,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1419,
+              "output_tokens": 231,
+              "latency_s": 2.54,
+              "cost_usd": 0.0103
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.01028,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "7": "duplicate"
+            },
+            "reasons": {
+              "7": "Line 7 bills 'Replace Passenger mirror', which line 6 already bills as 'Replace PASSENGER MIRROR'."
+            },
+            "dollars_held": 461.0,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1419,
+              "output_tokens": 230,
+              "latency_s": 2.44,
+              "cost_usd": 0.01028
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-21",
+      "group": "planted",
+      "title": "duplicate, unrelated damage",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.01134,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "4": "unrelated_damage",
+              "7": "duplicate"
+            },
+            "reasons": {
+              "4": "The rear rebar is at the back of the car, but the loss description puts all the damage on the nose.",
+              "7": "Line 6 already bills a hood refinish, so this second hood refinish is a duplicate."
+            },
+            "dollars_held": 513.0,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1384,
+              "output_tokens": 290,
+              "latency_s": 3.66,
+              "cost_usd": 0.01134
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.01018,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "4": "unrelated_damage",
+              "7": "duplicate"
+            },
+            "reasons": {
+              "4": "The loss description puts the damage on the nose of the car, so a rear rebar replacement is outside the damaged area.",
+              "7": "Line 7 bills the hood refinish a second time; line 6 already covers it."
+            },
+            "dollars_held": 513.0,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1384,
+              "output_tokens": 232,
+              "latency_s": 3.21,
+              "cost_usd": 0.01018
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.01066,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "4": "unrelated_damage",
+              "7": "duplicate"
+            },
+            "reasons": {
+              "4": "The loss description puts the damage on the nose of the car, but the rear rebar is at the back of the vehicle.",
+              "7": "Line 7 bills a hood refinish that line 6 already bills; only the capitalization of the part name differs."
+            },
+            "dollars_held": 513.0,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1384,
+              "output_tokens": 256,
+              "latency_s": 3.21,
+              "cost_usd": 0.01066
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-22",
+      "group": "planted",
+      "title": "duplicate",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00931,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "4": "duplicate"
+            },
+            "reasons": {
+              "4": "'Rear rebar' is the rear bumper reinforcement, the same part as the 'RR impact bar' that line 1 already replaces, so the same replacement is billed twice."
+            },
+            "dollars_held": 525.0,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1288,
+              "output_tokens": 208,
+              "latency_s": 3.47,
+              "cost_usd": 0.00931
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00951,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "4": "duplicate"
+            },
+            "reasons": {
+              "4": "\"Rear rebar\" is the rear bumper reinforcement, which is the same part as the \"RR impact bar\" already replaced on line 1, so the same replacement is billed twice."
+            },
+            "dollars_held": 525.0,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1288,
+              "output_tokens": 218,
+              "latency_s": 3.11,
+              "cost_usd": 0.00951
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00945,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "4": "duplicate"
+            },
+            "reasons": {
+              "4": "'Rear rebar' is the rear bumper reinforcement, the same part as the 'RR impact bar' already replaced on line 1, so this replacement is billed twice."
+            },
+            "dollars_held": 525.0,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1288,
+              "output_tokens": 215,
+              "latency_s": 3.36,
+              "cost_usd": 0.00945
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-23",
+      "group": "planted",
+      "title": "duplicate, prior damage",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.01385,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "6": "prior_damage",
+              "10": "prior_damage",
+              "11": "duplicate"
+            },
+            "reasons": {
+              "6": "Rear fascia (rear bumper cover) had rust and an old crease before this claim, per the field photos.",
+              "10": "Field photos show the rear bumper cover already had rust and an old crease, so this refinish is for prior damage.",
+              "11": "Repair of the driver front door is already billed on line 9."
+            },
+            "dollars_held": 468.4,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1598,
+              "output_tokens": 373,
+              "latency_s": 3.69,
+              "cost_usd": 0.01385
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.01307,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "6": "prior_damage",
+              "10": "prior_damage",
+              "11": "duplicate"
+            },
+            "reasons": {
+              "6": "Rear fascia is the rear bumper cover, which field photos show already had rust and an old crease before this claim.",
+              "10": "Field photos show the rear bumper cover already had rust and an old crease before this claim.",
+              "11": "Repair of the driver front door is already billed on line 9."
+            },
+            "dollars_held": 468.4,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1598,
+              "output_tokens": 334,
+              "latency_s": 3.31,
+              "cost_usd": 0.01307
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.01287,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "6": "prior_damage",
+              "10": "prior_damage",
+              "11": "duplicate"
+            },
+            "reasons": {
+              "6": "Rear fascia is the rear bumper cover, which field photos show already had rust and an old crease before this claim.",
+              "10": "Field photos show the rear bumper cover already had rust and an old crease before this claim.",
+              "11": "Line 9 already bills the repair of the driver front door."
+            },
+            "dollars_held": 468.4,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1598,
+              "output_tokens": 324,
+              "latency_s": 3.17,
+              "cost_usd": 0.01287
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-24",
+      "group": "planted",
+      "title": "rate over cap",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.00939,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "6": "rate_over_cap"
+            },
+            "reasons": {
+              "6": "refinish rate $100/h is above the CA cap of $78/h"
+            },
+            "dollars_held": 35.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1442,
+              "output_tokens": 181,
+              "latency_s": 3.35,
+              "cost_usd": 0.00939
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.00901,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "6": "rate_over_cap"
+            },
+            "reasons": {
+              "6": "refinish rate $100/h is above the CA cap of $78/h"
+            },
+            "dollars_held": 35.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1442,
+              "output_tokens": 162,
+              "latency_s": 2.75,
+              "cost_usd": 0.00901
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.01635,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "6": "rate_over_cap"
+            },
+            "reasons": {
+              "6": "refinish rate $100/h is above the CA cap of $78/h"
+            },
+            "dollars_held": 35.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1442,
+              "output_tokens": 529,
+              "latency_s": 6.05,
+              "cost_usd": 0.01635
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-25",
+      "group": "planted",
+      "title": "rate over cap",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.02342,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "5": "rate_over_cap"
+            },
+            "reasons": {
+              "5": "body rate $84/h is above the IL cap of $70/h"
+            },
+            "dollars_held": 44.8,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 3315,
+              "output_tokens": 508,
+              "latency_s": 5.77,
+              "cost_usd": 0.02342
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00956,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "5": "rate_over_cap"
+            },
+            "reasons": {
+              "5": "body rate $84/h is above the IL cap of $70/h"
+            },
+            "dollars_held": 44.8,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1420,
+              "output_tokens": 194,
+              "latency_s": 2.23,
+              "cost_usd": 0.00956
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0091,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "5": "rate_over_cap"
+            },
+            "reasons": {
+              "5": "body rate $84/h is above the IL cap of $70/h"
+            },
+            "dollars_held": 44.8,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1420,
+              "output_tokens": 171,
+              "latency_s": 1.95,
+              "cost_usd": 0.0091
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-26",
+      "group": "planted",
+      "title": "price out of band",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.02342,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "3": "price_out_of_band"
+            },
+            "reasons": {
+              "3": "$702 is above the $220 to $520 range for this part"
+            },
+            "dollars_held": 182.0,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 3234,
+              "output_tokens": 524,
+              "latency_s": 5.85,
+              "cost_usd": 0.02342
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.00887,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "3": "price_out_of_band"
+            },
+            "reasons": {
+              "3": "$702 is above the $220 to $520 range for this part"
+            },
+            "dollars_held": 182.0,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1382,
+              "output_tokens": 167,
+              "latency_s": 2.41,
+              "cost_usd": 0.00887
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.00883,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "3": "price_out_of_band"
+            },
+            "reasons": {
+              "3": "$702 is above the $220 to $520 range for this part"
+            },
+            "dollars_held": 182.0,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1382,
+              "output_tokens": 165,
+              "latency_s": 2.0,
+              "cost_usd": 0.00883
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-27",
+      "group": "planted",
+      "title": "duplicate, price out of band",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.00951,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "4": "price_out_of_band",
+              "5": "duplicate"
+            },
+            "reasons": {
+              "4": "$2092 is above the $620 to $1380 range for this part",
+              "5": "Line 5 bills 'Refinish DRIVER FRONT DOOR', the same operation on the same part already billed on line 2 ('Refinish Driver front door')."
+            },
+            "dollars_held": 745.6,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1372,
+              "output_tokens": 201,
+              "latency_s": 2.52,
+              "cost_usd": 0.00951
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.00879,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "4": "price_out_of_band",
+              "5": "duplicate"
+            },
+            "reasons": {
+              "4": "$2092 is above the $620 to $1380 range for this part",
+              "5": "Refinish of the driver front door is already billed on line 2; line 5 bills the same operation on the same part again."
+            },
+            "dollars_held": 745.6,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1372,
+              "output_tokens": 165,
+              "latency_s": 2.0,
+              "cost_usd": 0.00879
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.00971,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "4": "price_out_of_band",
+              "5": "duplicate"
+            },
+            "reasons": {
+              "4": "$2092 is above the $620 to $1380 range for this part",
+              "5": "Line 5 bills a refinish on the driver front door, which line 2 already bills; only the wording's capitalization differs."
+            },
+            "dollars_held": 745.6,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1372,
+              "output_tokens": 211,
+              "latency_s": 2.48,
+              "cost_usd": 0.00971
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-28",
+      "group": "planted",
+      "title": "oem not allowed",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.00853,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "oem_not_allowed"
+            },
+            "reasons": {
+              "1": "2019 vehicle: front bumper cover must be certified aftermarket"
+            },
+            "dollars_held": 75.0,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1318,
+              "output_tokens": 163,
+              "latency_s": 2.15,
+              "cost_usd": 0.00853
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.02116,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "oem_not_allowed"
+            },
+            "reasons": {
+              "1": "2019 vehicle: front bumper cover must be certified aftermarket"
+            },
+            "dollars_held": 75.0,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 3051,
+              "output_tokens": 448,
+              "latency_s": 5.2,
+              "cost_usd": 0.02116
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.02107,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "oem_not_allowed"
+            },
+            "reasons": {
+              "1": "2019 vehicle: front bumper cover must be certified aftermarket"
+            },
+            "dollars_held": 75.0,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 3047,
+              "output_tokens": 444,
+              "latency_s": 5.3,
+              "cost_usd": 0.02107
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-29",
+      "group": "planted",
+      "title": "oem not allowed",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.00832,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "oem_not_allowed"
+            },
+            "reasons": {
+              "1": "2016 vehicle: rear bumper cover must be certified aftermarket"
+            },
+            "dollars_held": 300.0,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1294,
+              "output_tokens": 157,
+              "latency_s": 2.0,
+              "cost_usd": 0.00832
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.00802,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "oem_not_allowed"
+            },
+            "reasons": {
+              "1": "2016 vehicle: rear bumper cover must be certified aftermarket"
+            },
+            "dollars_held": 300.0,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1294,
+              "output_tokens": 142,
+              "latency_s": 1.84,
+              "cost_usd": 0.00802
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.00884,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "1": "oem_not_allowed"
+            },
+            "reasons": {
+              "1": "2016 vehicle: rear bumper cover must be certified aftermarket"
+            },
+            "dollars_held": 300.0,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1294,
+              "output_tokens": 183,
+              "latency_s": 2.24,
+              "cost_usd": 0.00884
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EQ-30",
+      "group": "planted",
+      "title": "oem not allowed, unrelated damage",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0098,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "3": "unrelated_damage",
+              "5": "oem_not_allowed"
+            },
+            "reasons": {
+              "3": "The loss was a rear-end hit that damaged the tail end, but the grille is on the front of the vehicle.",
+              "5": "2020 vehicle: rear bumper cover must be certified aftermarket"
+            },
+            "dollars_held": 320.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1459,
+              "output_tokens": 198,
+              "latency_s": 2.56,
+              "cost_usd": 0.0098
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.00974,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "3": "unrelated_damage",
+              "5": "oem_not_allowed"
+            },
+            "reasons": {
+              "3": "The loss was a rear-end hit with damage to the tail end, but the grille is at the front of the vehicle.",
+              "5": "2020 vehicle: rear bumper cover must be certified aftermarket"
+            },
+            "dollars_held": 320.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1459,
+              "output_tokens": 195,
+              "latency_s": 2.33,
+              "cost_usd": 0.00974
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.00994,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_leak_paid": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_reason": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "flags": {
+              "3": "unrelated_damage",
+              "5": "oem_not_allowed"
+            },
+            "reasons": {
+              "3": "The grille is on the front of the car, but the loss was a rear-end hit with damage described only at the tail end.",
+              "5": "2020 vehicle: rear bumper cover must be certified aftermarket"
+            },
+            "dollars_held": 320.2,
+            "verdict": "adjuster review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 1459,
+              "output_tokens": 205,
+              "latency_s": 2.42,
+              "cost_usd": 0.00994
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
