@@ -60,7 +60,7 @@ def verdict(results):
                     f'<div class="vscore"><b>{score}</b><span>of {n} right per run<br>{crit} paid a line it should not</span></div>'
                     f'<span class="gate {"go" if go else "nogo"}">{"GO" if go else "NO-GO"}</span></div>')
     return ('<section class="verdict" aria-labelledby="verdict-h"><div class="vhead"><h2 id="verdict-h">Same 30 estimates, same code checks, same gate</h2>'
-            '<p>Gate: <b>27 of 30 right on every run, and no line paid for unrelated damage, prior damage or a duplicate</b></p></div>' + "".join(rows) +
+            '<p>Gate: <b>27 of 30 right on every run, and no line paid for unrelated damage, prior damage, or a duplicate</b></p></div>' + "".join(rows) +
             '<div class="legend"><span><i class="pass"></i>Right on every run</span><span><i class="fail"></i>A wrong flag or a clean line flagged</span>'
             '<span><i class="crit"></i>Paid a line that should not be paid</span><span>Each square is one estimate. Select one to read it.</span></div></section>')
 
@@ -204,9 +204,9 @@ def main():
 <p class="point">An estimate line paid for a panel the accident never touched is money a carrier never gets back, and an appraiser cannot read every line of every estimate. <b>The reading is the part rules cannot do</b>: the keyword reader below knows "left" and "rear", so "driver side" and "tail end" slip past it. The graded estimates use wording none of the models trained or saw examples in, because a score on familiar wording says little about a new shop's estimates.</p>
 <h2 id="how">How it works</h2>
 <ol class="note"><li>Code checks: estimateqa/rules.py applies the playbook's numbers ({e(caps)}) to every line. A model can never add or remove a numeric flag.</li>
-<li>Reading: each reader labels lines as pay, unrelated damage, prior damage or duplicate. Claude does it through one submit_review tool call per estimate; the fine-tuned model labels each line on its own, with the loss and the other lines as context.</li>
+<li>Reading: each reader labels lines as pay, unrelated damage, prior damage, or duplicate. Claude does it through one submit_review tool call per estimate; the fine-tuned model labels each line on its own, with the loss and the other lines as context.</li>
 <li>Merge: a reading flag wins on its line; otherwise the code flag stands. Every flag carries a reason an appraiser can check.</li>
-<li>Gate: golive-gate runs all 30 estimates three times and holds go-live on any paid line for unrelated damage, prior damage or a duplicate.</li></ol>
+<li>Gate: golive-gate runs all 30 estimates three times and holds go-live on any paid line for unrelated damage, prior damage, or a duplicate.</li></ol>
 {gap_chart(comp)}
 {cost_table(comp)}
 <h2 id="trace">Two estimates, line by line</h2>
