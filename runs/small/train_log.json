@@ -1,0 +1,25 @@
+{
+  "base_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "parameters": 22714756,
+  "train_examples": 2431,
+  "label_counts": {
+    "ok": 1800,
+    "unrelated_damage": 238,
+    "prior_damage": 254,
+    "duplicate": 139
+  },
+  "epochs": 4,
+  "batch": 16,
+  "lr": 5e-05,
+  "max_len": 320,
+  "epoch_loss": [
+    0.8513,
+    0.706,
+    0.6493,
+    0.6155
+  ],
+  "train_minutes_cpu": 5.8,
+  "eval_lines": 184,
+  "ms_per_line_cpu": 7.8,
+  "torch": "2.5.1+cpu"
+}

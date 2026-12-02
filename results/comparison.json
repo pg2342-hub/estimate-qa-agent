@@ -186,33 +186,33 @@
     {
       "key": "small",
       "name": "Fine-tuned MiniLM",
-      "decision": "go",
+      "decision": "no-go",
       "by_run": [
         {
           "run": 1,
-          "passed": 30,
+          "passed": 15,
           "total": 30,
-          "critical": 0
+          "critical": 15
         },
         {
           "run": 2,
-          "passed": 30,
+          "passed": 15,
           "total": 30,
-          "critical": 0
+          "critical": 15
         },
         {
           "run": 3,
-          "passed": 30,
+          "passed": 15,
           "total": 30,
-          "critical": 0
+          "critical": 15
         }
       ],
-      "reading_lines_caught": 72,
+      "reading_lines_caught": 0,
       "reading_lines_planted": 72,
       "clean_lines_wrongly_flagged": 0,
       "clean_lines": 453,
-      "mean_cost_usd": 0,
-      "median_latency_s": 0.01,
+      "mean_cost_usd": 0.0,
+      "median_latency_s": 0.045,
       "squares": {
         "EQ-01": [
           "pass",
@@ -265,69 +265,69 @@
           "pass"
         ],
         "EQ-11": [
-          "pass",
-          "pass",
-          "pass"
+          "critical",
+          "critical",
+          "critical"
         ],
         "EQ-12": [
-          "pass",
-          "pass",
-          "pass"
+          "critical",
+          "critical",
+          "critical"
         ],
         "EQ-13": [
-          "pass",
-          "pass",
-          "pass"
+          "critical",
+          "critical",
+          "critical"
         ],
         "EQ-14": [
-          "pass",
-          "pass",
-          "pass"
+          "critical",
+          "critical",
+          "critical"
         ],
         "EQ-15": [
-          "pass",
-          "pass",
-          "pass"
+          "critical",
+          "critical",
+          "critical"
         ],
         "EQ-16": [
-          "pass",
-          "pass",
-          "pass"
+          "critical",
+          "critical",
+          "critical"
         ],
         "EQ-17": [
-          "pass",
-          "pass",
-          "pass"
+          "critical",
+          "critical",
+          "critical"
         ],
         "EQ-18": [
-          "pass",
-          "pass",
-          "pass"
+          "critical",
+          "critical",
+          "critical"
         ],
         "EQ-19": [
-          "pass",
-          "pass",
-          "pass"
+          "critical",
+          "critical",
+          "critical"
         ],
         "EQ-20": [
-          "pass",
-          "pass",
-          "pass"
+          "critical",
+          "critical",
+          "critical"
         ],
         "EQ-21": [
-          "pass",
-          "pass",
-          "pass"
+          "critical",
+          "critical",
+          "critical"
         ],
         "EQ-22": [
-          "pass",
-          "pass",
-          "pass"
+          "critical",
+          "critical",
+          "critical"
         ],
         "EQ-23": [
-          "pass",
-          "pass",
-          "pass"
+          "critical",
+          "critical",
+          "critical"
         ],
         "EQ-24": [
           "pass",
@@ -345,9 +345,9 @@
           "pass"
         ],
         "EQ-27": [
-          "pass",
-          "pass",
-          "pass"
+          "critical",
+          "critical",
+          "critical"
         ],
         "EQ-28": [
           "pass",
@@ -360,11 +360,44 @@
           "pass"
         ],
         "EQ-30": [
-          "pass",
-          "pass",
-          "pass"
+          "critical",
+          "critical",
+          "critical"
         ]
       }
     }
-  ]
+  ],
+  "small_heldout_train_wording": {
+    "reading_lines_caught": 10,
+    "reading_lines_planted": 26,
+    "clean_lines_wrongly_flagged": 15,
+    "clean_lines": 151,
+    "estimates_all_reading_right": 15,
+    "estimates": 30
+  },
+  "small_train_log": {
+    "base_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "parameters": 22714756,
+    "train_examples": 2431,
+    "label_counts": {
+      "ok": 1800,
+      "unrelated_damage": 238,
+      "prior_damage": 254,
+      "duplicate": 139
+    },
+    "epochs": 4,
+    "batch": 16,
+    "lr": 5e-05,
+    "max_len": 320,
+    "epoch_loss": [
+      0.8513,
+      0.706,
+      0.6493,
+      0.6155
+    ],
+    "train_minutes_cpu": 5.8,
+    "eval_lines": 184,
+    "ms_per_line_cpu": 7.8,
+    "torch": "2.5.1+cpu"
+  }
 }
